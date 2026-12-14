@@ -235,6 +235,13 @@
     letter-spacing:-.2px;
     margin:0 0 4px;
   }
+  .buys{
+    margin-top:auto;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .buys .buy{margin-top:0}
   .buy{
     margin-top:auto;
     display:flex;
@@ -319,11 +326,36 @@
     <button class="chip" type="button" data-filter="omega" aria-pressed="false">오메가3</button>
     <button class="chip" type="button" data-filter="garlic" aria-pressed="false">마늘·면역</button>
     <button class="chip" type="button" data-filter="beauty" aria-pressed="false">뷰티</button>
+    <button class="chip" type="button" data-filter="juice" aria-pressed="false">주스·건강즙</button>
   </div>
 
   <main class="grid" id="grid">
 
-    <!-- 1. 레이데이 비타민C 에너지 앰플 -->
+    <!-- 1. 예진원 ABC주스 -->
+    <article class="card" data-cat="juice">
+      <div class="shot pack">
+        <img src="img-abc-juice.jpg" alt="예진원 ABC주스 80ml 35포 박스와 파우치 제품 사진" loading="lazy">
+        <span class="ep"><b>EP.4</b> 강아지·고양이 ABC주스 편</span>
+      </div>
+      <div class="body">
+        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 건강즙 · 주스</p>
+        <h2 class="name">예진원 ABC주스 · 80ml 35개</h2>
+        <p class="hook">사과·비트·당근 그대로, 아침 한 포 건강 습관</p>
+        <div class="buys">
+          <a class="buy toss" href="https://toss.shopping/_m/zm70rpgk" target="_blank" rel="noopener">
+            토스쇼핑 바로구매
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="buy coupang" href="https://link.coupang.com/a/jueICPH8Nw" target="_blank" rel="noopener">
+            쿠팡 바로구매
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </article>
+
+    <!-- 2. 레이데이 비타민C 에너지 앰플 -->
     <article class="card" data-cat="beauty">
       <div class="shot pack">
         <img src="img-beauty-vitaminc.jpg" alt="레이데이 비타민C 에너지 앰플 13ml 제품 사진" loading="lazy">
@@ -341,7 +373,7 @@
       </div>
     </article>
 
-    <!-- 2. 리얼닥터 오메가3 -->
+    <!-- 3. 리얼닥터 오메가3 -->
     <article class="card" data-cat="omega">
       <div class="shot pack">
         <img src="img-omega-realdoctor.jpg" alt="리얼닥터 프리미엄 오메가3 1100mg 180캡슐 제품 사진" loading="lazy">
@@ -359,7 +391,7 @@
       </div>
     </article>
 
-    <!-- 3. 나우푸드 오메가3 -->
+    <!-- 4. 나우푸드 오메가3 -->
     <article class="card" data-cat="omega">
       <div class="shot pack">
         <img src="img-omega-now.jpg" alt="나우푸드 울트라 오메가3 180 소프트젤 제품 사진" loading="lazy">
@@ -377,7 +409,7 @@
       </div>
     </article>
 
-    <!-- 4. 푸드앳홈 다진 마늘 -->
+    <!-- 5. 푸드앳홈 다진 마늘 -->
     <article class="card" data-cat="garlic">
       <div class="shot food">
         <img src="img-garlic-minced.jpg" alt="100% 국내산 다진 마늘 1kg 제품 사진" loading="lazy">
@@ -395,7 +427,7 @@
       </div>
     </article>
 
-    <!-- 5. 흑마늘진액 -->
+    <!-- 6. 흑마늘진액 -->
     <article class="card" data-cat="garlic">
       <div class="shot food">
         <img src="img-black-garlic.jpg" alt="흑마늘진액 30포 선물 박스와 파우치 제품 사진" loading="lazy">
