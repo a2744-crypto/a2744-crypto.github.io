@@ -39,7 +39,8 @@
       name: '레이데이 마데퓨어 리페어 아이크림 40ml · 3개',
       desc: '눈가 보습·탄력, 아이크림 판매 1위',
       img: 'img-beauty-madecream.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/F5t21US7', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/F5t21US7', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/juMYk2tYnk', t: '쿠팡' }]
     },
     garlic: {
       name: '푸드앳홈 다진 마늘 1kg · 2팩',
