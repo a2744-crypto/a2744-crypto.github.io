@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>트렌드픽 — 건강·뷰티 쇼츠 추천템</title>
-<meta name="description" content="건강트렌드픽·뷰티트렌드픽 쇼츠에서 소개한 건강기능식품과 뷰티 아이템을 한곳에서 바로 확인하고 구매하세요.">
-<meta property="og:title" content="트렌드픽 — 건강·뷰티 쇼츠 추천템">
-<meta property="og:description" content="건강트렌드픽·뷰티트렌드픽 쇼츠에서 소개한 추천템 모음">
+<title>트렌드픽 — 건강·뷰티 추천템 & 1분 루틴 가이드</title>
+<meta name="description" content="건강트렌드픽·뷰티트렌드픽 쇼츠에서 소개한 오메가3·ABC주스·비타민C 앰플·아이크림 추천템을 한곳에서. 3번만 누르면 오늘 루틴을 골라 주는 1분 루틴 찾기와 건강·뷰티 가이드도 함께.">
+<meta name="keywords" content="오메가3 추천, ABC주스, 비타민C 앰플, 아이크림, 건강기능식품, 뷰티템, 건강 루틴">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="canonical" href="https://a2744-crypto.github.io/">
+<meta property="og:title" content="트렌드픽 — 건강·뷰티 추천템 & 1분 루틴 가이드">
+<meta property="og:description" content="쇼츠에서 소개한 건강·뷰티 추천템 모음. 1분 루틴 찾기로 오늘 바로 시작할 루틴을 골라 보세요.">
 <meta property="og:image" content="https://a2744-crypto.github.io/img-beauty-vitaminc.jpg">
 <meta property="og:url" content="https://a2744-crypto.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="트렌드픽">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="트렌드픽 — 건강·뷰티 추천템 & 1분 루틴 가이드">
+<meta name="twitter:description" content="건강·뷰티 추천템과 1분 루틴 찾기, 실용 가이드까지 한곳에서.">
+<meta name="twitter:image" content="https://a2744-crypto.github.io/img-beauty-vitaminc.jpg">
+<link rel="stylesheet" href="assets/trendpick.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"트렌드픽","alternateName":"TrendPick","url":"https://a2744-crypto.github.io/","inLanguage":"ko","description":"건강트렌드픽·뷰티트렌드픽 쇼츠에서 소개한 건강기능식품과 뷰티 아이템 추천 모음, 1분 루틴 찾기와 건강·뷰티 가이드."}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%231E6B4C'/%3E%3Cpath d='M20 12a8 8 0 1 1-8-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M12 8v4l3 2' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -321,6 +335,17 @@
     </div>
   </header>
 
+  <nav class="tp-shortcut" aria-label="바로가기">
+    <a class="tp-primary" href="#routine">
+      <span class="tp-sc-t">⏱️ 1분 루틴 찾기</span>
+      <span class="tp-sc-d">세 번 누르면 오늘 루틴 완성</span>
+    </a>
+    <a href="#guides">
+      <span class="tp-sc-t">📖 건강·뷰티 가이드</span>
+      <span class="tp-sc-d">오메가3·주스·피부 루틴 4편</span>
+    </a>
+  </nav>
+
   <div class="filters" role="group" aria-label="상품 분류">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
     <button class="chip" type="button" data-filter="omega" aria-pressed="false">오메가3</button>
@@ -467,7 +492,49 @@
 
   </main>
 
+  <section class="tp-sec" id="routine" aria-labelledby="routine-title">
+    <div class="tp-sec-head">
+      <h2 class="tp-sec-title" id="routine-title">1분 루틴 찾기</h2>
+    </div>
+    <p class="tp-sec-sub">고민과 챙기기 좋은 시간을 고르면, 오늘 바로 시작할 3단계 루틴과 맞는 추천템을 골라 드려요.</p>
+    <div data-routine-finder data-base=""></div>
+  </section>
+
+  <section class="tp-sec" id="guides" aria-labelledby="guides-title">
+    <div class="tp-sec-head">
+      <h2 class="tp-sec-title" id="guides-title">건강·뷰티 가이드</h2>
+    </div>
+    <p class="tp-sec-sub">사기 전에 한 번 읽으면 좋은 비교·실전 글 4편. 읽고 나면 뭐를 왜 사는지 알게 돼요.</p>
+    <div class="tp-guides">
+      <a class="tp-gcard" href="guides/omega3-guide.html">
+        <span class="tp-gtag">건강 · 비교</span>
+        <h3>오메가3 고르는 법 — EPA·DHA 함량과 알티지(rTG) 비교</h3>
+        <p>캡슐 한 알에 EPA·DHA가 얼마나 들어 있는지, 국내 정식품과 해외직구는 무엇이 다른지 정리했어요.</p>
+        <span class="tp-more">가이드 읽기 →</span>
+      </a>
+      <a class="tp-gcard" href="guides/abc-juice-routine.html">
+        <span class="tp-gtag">건강 · 루틴</span>
+        <h3>ABC주스 아침 루틴 — 공복에 마셔도 될까?</h3>
+        <p>사과·비트·당근 주스를 언제, 얼마나 마시면 좋은지와 위가 예민할 때 주의할 점을 담았어요.</p>
+        <span class="tp-more">가이드 읽기 →</span>
+      </a>
+      <a class="tp-gcard" href="guides/kbeauty-eye-vitamin.html">
+        <span class="tp-gtag">뷰티 · 루틴</span>
+        <h3>눈가 탄력 &amp; 칙칙한 톤 — 비타민C 앰플 + 아이크림 순서</h3>
+        <p>아침에 무엇을 먼저 바르고, 선크림은 왜 마지막인지. 처음 시작하는 사람용 3분 스킨케어 순서.</p>
+        <span class="tp-more">가이드 읽기 →</span>
+      </a>
+      <a class="tp-gcard" href="guides/garlic-immunity-guide.html">
+        <span class="tp-gtag">건강 · 식재료</span>
+        <h3>마늘·흑마늘 제대로 먹기 — 다진 마늘 vs 흑마늘진액</h3>
+        <p>생마늘의 알리신과 숙성 흑마늘의 차이, 하루 적정량과 약을 먹는 사람이 조심할 점을 정리했어요.</p>
+        <span class="tp-more">가이드 읽기 →</span>
+      </a>
+    </div>
+  </section>
+
   <footer>
+    <p class="tp-flinks"><a href="#routine">1분 루틴 찾기</a> · <a href="guides/omega3-guide.html">오메가3 가이드</a> · <a href="guides/abc-juice-routine.html">ABC주스 루틴</a> · <a href="guides/kbeauty-eye-vitamin.html">K-뷰티 루틴</a> · <a href="guides/garlic-immunity-guide.html">마늘·흑마늘 가이드</a></p>
     <p><strong>이 포스팅은 쿠팡 파트너스 및 토스쇼핑 큐레이터 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
     <p>이 페이지의 제품은 건강기능식품·식품·화장품이며, 질병의 진단·치료·예방을 위한 의약품이 아닙니다. 복용·사용 전 제품 표시사항과 사용법을 확인하고, 질환이 있거나 약을 먹는 중이면 의사와 상담하세요.</p>
     <p>상품 가격·재고·배송 조건은 판매처(토스쇼핑·쿠팡) 페이지 기준입니다.</p>
@@ -477,6 +544,8 @@
 </div>
 
 <script>
+  <script src="assets/routine.js" defer></script>
+  <script>
   (function(){
     var chips = document.querySelectorAll('.chip');
     var cards = document.querySelectorAll('.card');

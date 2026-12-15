@@ -1,0 +1,283 @@
+/* 트렌드픽 「1분 내 몸·피부 루틴 찾기」 위젯
+   사용법: <div data-routine-finder data-base="../"></div>
+   data-base 는 페이지에서 사이트 루트까지의 상대 경로(기본값 "")입니다. */
+(function () {
+  'use strict';
+
+  var PRODUCTS = {
+    omega: {
+      name: '리얼닥터 오메가3 1100mg · 180캡슐',
+      desc: '혈행·중성지질 개선 표시, 하루 1~2캡슐',
+      img: 'img-omega-realdoctor.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/9OEdoB7k', t: '토스쇼핑' }]
+    },
+    omegaNow: {
+      name: '나우푸드 오메가3',
+      desc: 'EPA 500 · DHA 250mg, 냄새 잡은 장용 코팅',
+      img: 'img-omega-now.jpg',
+      buys: [{ c: 'coupang', u: 'https://link.coupang.com/a/jpfxnglTJQ', t: '쿠팡' }]
+    },
+    abc: {
+      name: '예진원 ABC주스 80ml · 35개',
+      desc: '사과·비트·당근 그대로, 아침 한 포',
+      img: 'img-abc-juice.jpg',
+      buys: [
+        { c: 'toss', u: 'https://toss.shopping/_m/zm70rpgk', t: '토스쇼핑' },
+        { c: 'coupang', u: 'https://link.coupang.com/a/jueICPH8Nw', t: '쿠팡' }
+      ]
+    },
+    vitc: {
+      name: '레이데이 비타민C 에너지 앰플 13ml · 5개',
+      desc: '아침 한 방울, 칙칙한 톤 정돈',
+      img: 'img-beauty-vitaminc.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/l6aDt1Hl', t: '토스쇼핑' }]
+    },
+    eye: {
+      name: '레이데이 마데퓨어 리페어 아이크림 40ml · 3개',
+      desc: '눈가 보습·탄력, 아이크림 판매 1위',
+      img: 'img-beauty-madecream.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/F5t21US7', t: '토스쇼핑' }]
+    },
+    garlic: {
+      name: '푸드앳홈 다진 마늘 1kg · 2팩',
+      desc: '100% 국내산, 다져서 바로 쓰는 마늘',
+      img: 'img-garlic-minced.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3jGL5o7y', t: '토스쇼핑' }]
+    },
+    black: {
+      name: '흑마늘진액 30포',
+      desc: '숙성 흑마늘 한 포, 자극은 덜하게',
+      img: 'img-black-garlic.jpg',
+      buys: [{ c: 'coupang', u: 'https://link.coupang.com/a/jqqYrp4DLg', t: '쿠팡' }]
+    }
+  };
+
+  var TIMES = [
+    { v: 'morning', label: '아침', emoji: '🌅' },
+    { v: 'lunch', label: '점심', emoji: '☀️' },
+    { v: 'evening', label: '저녁', emoji: '🌙' }
+  ];
+
+  var EXTRAS = [
+    { v: '', label: '따로 없어요', emoji: '🙂' },
+    { v: 'blood', label: '혈행·피로', emoji: '💪' },
+    { v: 'morning', label: '붓기·아침', emoji: '🌅' },
+    { v: 'eye', label: '눈가 탄력', emoji: '💧' },
+    { v: 'tone', label: '칙칙한 피부톤', emoji: '✨' },
+    { v: 'immune', label: '면역·환절기', emoji: '🛡️' }
+  ];
+
+  var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
+  var AT = { morning: '아침', lunch: '점심', evening: '저녁' };
+
+  var CONCERNS = {
+    blood: {
+      emoji: '💪',
+      label: '혈행·피로',
+      primary: 'omega',
+      guide: 'guides/omega3-guide.html',
+      guideName: '오메가3 고르는 법 가이드',
+      steps: function (t) {
+        return [
+          '물 한 잔으로 하루를 열고, 식사에 채소나 등푸른 생선을 한 가지씩 더해요.',
+          WHEN[t] + ' 오메가3 1캡슐(제품 표시량)을 물과 함께 챙겨요.',
+          '한 시간에 한 번 3분 걷기, 자기 전엔 발목 돌리기 20회.'
+        ];
+      }
+    },
+    morning: {
+      emoji: '🌅',
+      label: '아침 붓기·무거움',
+      primary: 'abc',
+      guide: 'guides/abc-juice-routine.html',
+      guideName: 'ABC주스 아침 루틴 가이드',
+      steps: function (t) {
+        return [
+          '기상 후 미지근한 물 한 잔으로 몸을 깨워요.',
+          WHEN[t] + ' ABC주스 1포(80ml)를 천천히, 물 한 잔과 같이.',
+          t === 'evening'
+            ? '자기 전 다리를 심장보다 높게 5분 올려 두고, 발목을 돌려요.'
+            : '종아리 펌핑과 발목 돌리기 3분으로 무거운 느낌을 흘려보내요.'
+        ];
+      }
+    },
+    eye: {
+      emoji: '💧',
+      label: '눈가 탄력·건조',
+      primary: 'eye',
+      guide: 'guides/kbeauty-eye-vitamin.html',
+      guideName: '눈가·피부톤 K뷰티 루틴 가이드',
+      steps: function (t) {
+        return [
+          '세안 후 화장수로 피부결을 가볍게 정돈해요.',
+          '아이크림을 쌀알만큼 덜어 눈가 안쪽에서 바깥쪽으로 톡톡 발라요.',
+          t === 'evening'
+            ? '아이크림을 한 겹 더 얇게 올려 아침까지 두세요.'
+            : t === 'lunch'
+              ? '오후에 사무실이 건조하면 눈가에 한 번 더 얇게 발라요.'
+              : '선크림으로 마무리하고, 낮에는 눈가를 문지르지 않아요.'
+        ];
+      }
+    },
+    tone: {
+      emoji: '✨',
+      label: '칙칙한 피부톤',
+      primary: 'vitc',
+      guide: 'guides/kbeauty-eye-vitamin.html',
+      guideName: '눈가·피부톤 K뷰티 루틴 가이드',
+      steps: function (t) {
+        return [
+          '미지근한 물로 세안하고 화장수로 결을 정돈해요.',
+          t === 'evening'
+            ? '비타민C 앰플은 자극을 보고 2~3일에 한 번부터 시작해요.'
+            : '비타민C 앰플 2~3방울을 얼굴 전체에 얇게 펴 발라요.',
+          t === 'evening'
+            ? '수분 크림으로 마무리하고 다음 날 아침 톤을 확인해요.'
+            : t === 'lunch'
+              ? '점심엔 기름종이로 산뜻하게 정돈하고 보습만 더해요.'
+              : '자외선차단제를 손등 한 장만큼 넉넉히. 이게 제일 중요해요.'
+        ];
+      }
+    },
+    immune: {
+      emoji: '🛡️',
+      label: '면역·환절기',
+      primary: 'black',
+      guide: 'guides/garlic-immunity-guide.html',
+      guideName: '마늘·흑마늘 먹는 법 가이드',
+      steps: function (t) {
+        return [
+          '물은 하루 1.5L, 한 번에 많이 말고 나눠서 마셔요.',
+          WHEN[t] + ' 흑마늘진액 1포를 물과 함께 천천히.',
+          '10분 환기하고 15분 가볍게 걷기. 잠은 7시간 이상.'
+        ];
+      }
+    }
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function init(root) {
+    var base = root.getAttribute('data-base') || '';
+    var state = { step: 1, concern: null, time: null, extra: null };
+
+    root.classList.add('rt');
+    root.innerHTML =
+      '<div class="rt-head">' +
+        '<span class="rt-badge" aria-hidden="true">⏱️</span>' +
+        '<h3 class="rt-title">1분 몸·피부 루틴 찾기</h3>' +
+      '</div>' +
+      '<p class="rt-sub">세 번만 누르면 오늘 바로 시작할 루틴과 추천템을 골라 드려요.</p>' +
+      '<div class="rt-progress" aria-hidden="true"><i></i><i></i><i></i></div>' +
+      '<div class="rt-body" aria-live="polite"></div>';
+
+    var body = root.querySelector('.rt-body');
+    var bars = root.querySelectorAll('.rt-progress i');
+
+    function option(v, label, emoji, note) {
+      return '<button type="button" class="rt-opt" data-v="' + esc(v) + '">' +
+        '<span class="rt-emo" aria-hidden="true">' + emoji + '</span>' +
+        '<span>' + esc(label) + '</span>' +
+        (note ? '<span class="rt-note">' + esc(note) + '</span>' : '<span class="rt-arrow" aria-hidden="true">›</span>') +
+      '</button>';
+    }
+
+    function stepQuestion(step) {
+      if (step === 1) {
+        return '<p class="rt-q">요즘 가장 신경 쓰이는 건 뭐예요?</p><div class="rt-opts">' +
+          Object.keys(CONCERNS).map(function (k) {
+            var c = CONCERNS[k];
+            return option(k, c.label, c.emoji);
+          }).join('') + '</div>';
+      }
+      if (step === 2) {
+        return '<p class="rt-q">하루 중 챙기기 편한 때는?</p><div class="rt-opts">' +
+          TIMES.map(function (t) { return option(t.v, t.label + '에 챙길래요', t.emoji); }).join('') +
+          '</div><button type="button" class="rt-back" data-back="1">← 이전</button>';
+      }
+      return '<p class="rt-q">함께 신경 쓰고 싶은 곳이 있나요?</p><div class="rt-opts">' +
+        EXTRAS.map(function (x) { return option(x.v, x.label, x.emoji); }).join('') +
+        '</div><button type="button" class="rt-back" data-back="2">← 이전</button>';
+    }
+
+    function productCard(key, label) {
+      var p = PRODUCTS[key];
+      if (!p) return '';
+      var buys = p.buys.map(function (b) {
+        return '<a class="rt-buy ' + b.c + '" href="' + b.u + '" target="_blank" rel="sponsored noopener">' +
+          esc(b.t) + ' <span aria-hidden="true">→</span></a>';
+      }).join('');
+      return '<div class="rt-card' + (label ? ' pair' : '') + '">' +
+        '<img src="' + esc(base + p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        '<div>' +
+          (label ? '<p class="rt-label">' + esc(label) + '</p>' : '') +
+          '<p class="rt-name">' + esc(p.name) + '</p>' +
+          '<p class="rt-desc">' + esc(p.desc) + '</p>' +
+          '<div class="rt-buys">' + buys + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function result() {
+      var c = CONCERNS[state.concern];
+      var t = state.time;
+      var steps = c.steps(t).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      var pairKey = state.extra && state.extra !== state.concern ? CONCERNS[state.extra].primary : null;
+
+      body.innerHTML = '<div class="rt-result rt-fade">' +
+        '<span class="rt-res-kicker">루틴 완성 · ' + AT[t] + ' 3분</span>' +
+        '<h4 class="rt-res-title">' + c.emoji + ' ' + esc(c.label) + ', ' + AT[t] + ' 3분 루틴</h4>' +
+        '<p class="rt-res-sub">' + AT[t] + '에 챙기면 잊지 않아요. 딱 2주만 해 보세요.</p>' +
+        '<ol class="rt-steps">' + steps + '</ol>' +
+        '<div class="rt-pick">' + productCard(c.primary, '') +
+          (pairKey ? productCard(pairKey, '함께 챙기면 좋은 짝') : '') +
+        '</div>' +
+        '<a class="rt-guide" href="' + esc(base + c.guide) + '">' +
+          '<span>이 루틴, <b>' + esc(c.guideName) + '</b>에서 더 자세히</span>' +
+          '<span aria-hidden="true">→</span>' +
+        '</a>' +
+        '<button type="button" class="rt-again" data-again="1">다른 고민으로 다시 고르기</button>' +
+        '<p class="rt-disc">건강기능식품·화장품은 질병의 진단·치료·예방을 위한 의약품이 아닙니다. 제품 표시사항과 사용법을 확인하고, 질환이 있거나 약을 먹는 중이면 의사와 상담하세요. 토스쇼핑 쉐어링크·쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다.</p>' +
+      '</div>';
+
+      bars.forEach(function (b, i) { b.classList.add('on'); if (i >= 3) b.classList.remove('on'); });
+      var again = body.querySelector('[data-again]');
+      if (again) again.focus({ preventScroll: true });
+    }
+
+    function render() {
+      if (state.step === 4) { result(); return; }
+      body.innerHTML = '<div class="rt-q-wrap rt-fade">' + stepQuestion(state.step) + '</div>';
+      bars.forEach(function (b, i) { b.classList.toggle('on', i < state.step); });
+      var first = body.querySelector('.rt-opt');
+      if (first) first.focus({ preventScroll: true });
+    }
+
+    body.addEventListener('click', function (e) {
+      var opt = e.target.closest('.rt-opt');
+      if (opt) {
+        var v = opt.getAttribute('data-v');
+        if (state.step === 1) { state.concern = v; state.step = 2; }
+        else if (state.step === 2) { state.time = v; state.step = 3; }
+        else { state.extra = v; state.step = 4; }
+        render();
+        return;
+      }
+      var back = e.target.closest('[data-back]');
+      if (back) { state.step = Number(back.getAttribute('data-back')); render(); return; }
+      if (e.target.closest('[data-again]')) {
+        state = { step: 1, concern: null, time: null, extra: null };
+        render();
+      }
+    });
+
+    render();
+  }
+
+  var nodes = document.querySelectorAll('[data-routine-finder]');
+  for (var i = 0; i < nodes.length; i++) init(nodes[i]);
+})();

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow:
+
+# 네이버(Yeti)도 동일한 규칙을 따릅니다.
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://a2744-crypto.github.io/sitemap.xml

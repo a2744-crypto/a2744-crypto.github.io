@@ -1,0 +1,143 @@
+/* 트렌드픽 공통 컴포넌트 — 메인(index.html)과 가이드·도구 페이지가 함께 씁니다.
+   전역 선택자를 쓰지 않고 .tp- / .rt- 접두사만 사용합니다. */
+
+/* ── 메인 상단 바로가기 ───────────────────────── */
+.tp-shortcut{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 4px}
+.tp-shortcut a{
+  display:flex;flex-direction:column;gap:2px;
+  padding:13px 14px;border-radius:15px;
+  background:var(--card,#fff);border:1px solid var(--line,#E8E1D3);
+  box-shadow:var(--shadow,0 1px 2px rgba(28,43,36,.05));
+  transition:transform .12s ease;
+}
+.tp-shortcut a:active{transform:scale(.985)}
+.tp-shortcut a.tp-primary{background:var(--green,#1E6B4C);border-color:var(--green,#1E6B4C)}
+.tp-shortcut a.tp-primary .tp-sc-t,.tp-shortcut a.tp-primary .tp-sc-d{color:#fff}
+.tp-shortcut a.tp-primary .tp-sc-d{opacity:.82}
+.tp-sc-t{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink,#1C2B24)}
+.tp-sc-d{font-size:11px;font-weight:600;color:var(--ink-3,#8A968E);letter-spacing:-.1px}
+
+/* ── 메인 확장 섹션 ───────────────────────────── */
+.tp-sec{margin-top:30px}
+.tp-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 6px}
+.tp-sec-title{
+  font-family:Jua, Pretendard, sans-serif;font-size:20px;line-height:1.2;
+  letter-spacing:-.4px;margin:0;color:var(--ink,#1C2B24);
+}
+.tp-sec-sub{margin:5px 0 14px;font-size:12.5px;color:var(--ink-3,#8A968E);letter-spacing:-.1px}
+
+/* 가이드 카드 */
+.tp-flinks{display:flex;flex-wrap:wrap;gap:2px 8px;line-height:1.9}
+.tp-flinks a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line,#E8E1D3)}
+
+.tp-guides{display:grid;grid-template-columns:1fr;gap:10px}
+.tp-gcard{
+  display:block;padding:15px 16px;border-radius:16px;
+  background:var(--card,#fff);border:1px solid var(--line,#E8E1D3);
+  box-shadow:var(--shadow,0 1px 2px rgba(28,43,36,.05));
+  transition:transform .12s ease;
+}
+.tp-gcard:active{transform:scale(.99)}
+.tp-gtag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1px;
+  color:var(--green,#1E6B4C);background:var(--green-soft,#E7F1EA);
+  border-radius:999px;padding:3px 9px;margin-bottom:7px;
+}
+.tp-gcard h3{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.35px;line-height:1.4}
+.tp-gcard p{margin:0;font-size:12.3px;line-height:1.5;color:var(--ink-2,#5C6B62)}
+.tp-gcard .tp-more{display:block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--green,#1E6B4C)}
+@media (min-width:720px){.tp-guides{grid-template-columns:1fr 1fr}}
+
+/* ── 1분 루틴 찾기 위젯 ──────────────────────── */
+.rt{
+  position:relative;
+  background:var(--card,#fff);border:1px solid var(--line,#E8E1D3);
+  border-radius:20px;box-shadow:var(--shadow,0 1px 2px rgba(28,43,36,.05));
+  padding:17px 16px 16px;overflow:hidden;
+  color:var(--ink,#1C2B24);
+}
+.rt-head{display:flex;align-items:center;gap:9px;margin:0 0 3px}
+.rt-badge{
+  flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--green-soft,#E7F1EA);
+  display:grid;place-items:center;font-size:14px;
+}
+.rt-title{font-family:Jua, Pretendard, sans-serif;font-size:17px;letter-spacing:-.3px;margin:0}
+.rt-sub{font-size:12px;color:var(--ink-3,#8A968E);margin:0 0 12px 35px;letter-spacing:-.1px}
+.rt-progress{display:flex;gap:5px;margin:0 0 13px}
+.rt-progress i{height:3px;flex:1;border-radius:99px;background:var(--line,#E8E1D3);transition:background .2s}
+.rt-progress i.on{background:var(--green,#1E6B4C)}
+.rt-q{font-size:14.5px;font-weight:800;letter-spacing:-.3px;margin:0 0 11px}
+.rt-opts{display:grid;gap:8px}
+.rt-opt{
+  appearance:none;font:inherit;text-align:left;cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  min-height:50px;padding:11px 14px;border-radius:14px;
+  background:var(--paper,#FBF7EF);color:var(--ink,#1C2B24);
+  border:1px solid var(--line,#E8E1D3);
+  font-size:14px;font-weight:700;letter-spacing:-.2px;line-height:1.35;
+  transition:border-color .14s, background .14s, transform .1s;
+}
+.rt-opt:hover{border-color:var(--green,#1E6B4C)}
+.rt-opt:active{transform:scale(.99)}
+.rt-opt:focus-visible{outline:2px solid var(--green,#1E6B4C);outline-offset:2px}
+.rt-opt .rt-emo{font-size:16px;line-height:1}
+.rt-opt .rt-arrow{margin-left:auto;color:var(--ink-3,#8A968E);font-weight:800}
+.rt-opt .rt-note{margin-left:auto;font-size:11px;font-weight:600;color:var(--ink-3,#8A968E)}
+.rt-back{
+  appearance:none;font:inherit;background:none;border:0;cursor:pointer;
+  color:var(--ink-3,#8A968E);font-size:12px;font-weight:700;padding:10px 2px 0;
+}
+.rt-result{padding:1px 0 0}
+.rt-res-kicker{
+  display:inline-block;font-size:10.5px;font-weight:800;color:var(--green,#1E6B4C);
+  background:var(--green-soft,#E7F1EA);border-radius:999px;padding:4px 10px;margin:0 0 8px;
+}
+.rt-res-title{font-family:Jua, Pretendard, sans-serif;font-size:19px;line-height:1.32;letter-spacing:-.4px;margin:0 0 4px}
+.rt-res-sub{font-size:12.3px;color:var(--ink-2,#5C6B62);margin:0 0 13px}
+.rt-steps{list-style:none;counter-reset:rt;margin:0 0 15px;padding:0;display:grid;gap:8px}
+.rt-steps li{
+  counter-increment:rt;position:relative;padding:10px 13px 10px 42px;
+  background:var(--paper,#FBF7EF);border:1px solid var(--line,#E8E1D3);border-radius:13px;
+  font-size:13.6px;line-height:1.48;letter-spacing:-.2px;
+}
+.rt-steps li::before{
+  content:counter(rt);position:absolute;left:11px;top:10px;
+  width:21px;height:21px;border-radius:50%;background:var(--green,#1E6B4C);color:#fff;
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;
+}
+@media (prefers-color-scheme: dark){
+  .rt-steps li::before{color:#0E1712}
+}
+.rt-pick{display:grid;gap:8px;margin:0 0 12px}
+.rt-card{
+  display:grid;grid-template-columns:56px 1fr;gap:11px;align-items:center;
+  padding:10px;border:1px solid var(--line,#E8E1D3);border-radius:14px;background:var(--paper,#FBF7EF);
+}
+.rt-card img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:var(--frame,#fff);padding:3px}
+.rt-card.pair{background:transparent}
+.rt-card .rt-label{font-size:10px;font-weight:800;color:var(--gold,#C98A2E);letter-spacing:.2px;margin:0 0 2px}
+.rt-card .rt-name{font-size:13.3px;font-weight:800;line-height:1.35;letter-spacing:-.3px;margin:0 0 2px}
+.rt-card .rt-desc{font-size:11px;color:var(--ink-2,#5C6B62);margin:0 0 7px;line-height:1.4}
+.rt-buys{display:flex;flex-wrap:wrap;gap:6px}
+.rt-buy{
+  display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;
+  border-radius:10px;font-size:12px;font-weight:800;color:#fff;
+}
+.rt-buy.toss{background:var(--toss,#3182F6)}
+.rt-buy.coupang{background:var(--coupang,#E52528)}
+.rt-buy:active{filter:brightness(.95)}
+.rt-guide{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:12px;border:1px dashed var(--line,#E8E1D3);
+  font-size:12.5px;font-weight:700;color:var(--ink-2,#5C6B62);
+}
+.rt-guide b{color:var(--green,#1E6B4C)}
+.rt-again{
+  appearance:none;font:inherit;cursor:pointer;width:100%;margin:12px 0 0;
+  height:44px;border-radius:12px;border:1px solid var(--line,#E8E1D3);
+  background:transparent;color:var(--ink-2,#5C6B62);font-size:13px;font-weight:800;
+}
+.rt-disc{font-size:10.3px;line-height:1.55;color:var(--ink-3,#8A968E);margin:11px 0 0}
+.rt-fade{animation:rtin .26s ease both}
+@keyframes rtin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rt-fade{animation:none}}
