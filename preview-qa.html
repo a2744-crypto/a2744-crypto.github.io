@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>QA preview</title>
-<style>body{margin:0;background:#222;display:flex;gap:10px;padding:10px;font:11px sans-serif;color:#fff}
-figure{margin:0}iframe{background:#fff;border:0;width:390px;height:1400px;display:block}</style></head>
+<style>body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:8px;padding:8px;font:11px sans-serif;color:#fff}
+figure{margin:0}iframe{background:#fff;border:0;width:390px;height:960px;display:block}
+figure.wide iframe{width:820px;height:960px}</style></head>
 <body>
-<figure><figcaption>index 390</figcaption><iframe src="./?qa=1"></iframe></figure>
-<figure><figcaption>omega3 guide 390</figcaption><iframe src="guides/omega3-guide.html"></iframe></figure>
-<figure><figcaption>routine tool 390</figcaption><iframe src="tools/routine.html"></iframe></figure>
+<figure><figcaption>index 390 · 루틴</figcaption><iframe src="./?qa=3#routine"></iframe></figure>
+<figure><figcaption>index 390 · 가이드</figcaption><iframe src="./?qa=3#guides"></iframe></figure>
+<figure><figcaption>kbeauty 390</figcaption><iframe src="guides/kbeauty-eye-vitamin.html?qa=3"></iframe></figure>
+<figure class="wide"><figcaption>omega3 820</figcaption><iframe src="guides/omega3-guide.html?qa=3"></iframe></figure>
 </body></html>
