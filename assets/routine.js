@@ -30,7 +30,10 @@
       name: '레이데이 비타민C 에너지 앰플 13ml · 5개',
       desc: '아침 한 방울, 칙칙한 톤 정돈',
       img: 'img-beauty-vitaminc.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/l6aDt1Hl', t: '토스쇼핑' }]
+      buys: [
+        { c: 'toss', u: 'https://toss.shopping/_m/l6aDt1Hl', t: '토스쇼핑' },
+        { c: 'coupang', u: 'https://link.coupang.com/a/juCcVpq7C8', t: '쿠팡' }
+      ]
     },
     eye: {
       name: '레이데이 마데퓨어 리페어 아이크림 40ml · 3개',
