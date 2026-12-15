@@ -52,7 +52,8 @@
       name: '프롬바이오 관절연골엔 보스웰리아 850mg · 30정 2개',
       desc: '보스웰리아 추출물, 관절·연골 건강에 도움을 줄 수 있어요',
       img: 'img-provia-boswellia.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/JWtAEn9y', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/JWtAEn9y', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/juXTLtVAdg', t: '쿠팡' }]
     },
     black: {
       name: '흑마늘진액 30포',
