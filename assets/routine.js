@@ -48,6 +48,12 @@
       img: 'img-garlic-minced.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3jGL5o7y', t: '토스쇼핑' }]
     },
+    joint: {
+      name: '프롬바이오 관절연골엔 보스웰리아 850mg · 30정 2개',
+      desc: '보스웰리아 추출물, 관절·연골 건강에 도움을 줄 수 있어요',
+      img: 'img-provia-boswellia.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/JWtAEn9y', t: '토스쇼핑' }]
+    },
     black: {
       name: '흑마늘진액 30포',
       desc: '숙성 흑마늘 한 포, 자극은 덜하게',
@@ -68,7 +74,8 @@
     { v: 'morning', label: '붓기·아침', emoji: '🌅' },
     { v: 'eye', label: '눈가 탄력', emoji: '💧' },
     { v: 'tone', label: '칙칙한 피부톤', emoji: '✨' },
-    { v: 'immune', label: '면역·환절기', emoji: '🛡️' }
+    { v: 'immune', label: '면역·환절기', emoji: '🛡️' },
+    { v: 'joint', label: '관절·무릎', emoji: '🦵' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -156,6 +163,20 @@
           '10분 환기하고 15분 가볍게 걷기. 잠은 7시간 이상.'
         ];
       }
+    },
+    joint: {
+      emoji: '🦵',
+      label: '관절·무릎',
+      primary: 'joint',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '일어나기 전 누운 자세에서 무릎을 천천히 굽혔다 펴기 10회로 시작해요.',
+          WHEN[t] + ' 보스웰리아 1정을 물과 함께 챙겨요.',
+          '계단·오르막은 한 번에 두 칸씩 오르지 말고, 30분 걷기 뒤엔 무릎을 펴고 허벅지 힘 주기 10초씩 3회.'
+        ];
+      }
     }
   };
 
@@ -240,10 +261,10 @@
         '<div class="rt-pick">' + productCard(c.primary, '') +
           (pairKey ? productCard(pairKey, '함께 챙기면 좋은 짝') : '') +
         '</div>' +
-        '<a class="rt-guide" href="' + esc(base + c.guide) + '">' +
+        (c.guide ? '<a class="rt-guide" href="' + esc(base + c.guide) + '">' +
           '<span>이 루틴, <b>' + esc(c.guideName) + '</b>에서 더 자세히</span>' +
           '<span aria-hidden="true">→</span>' +
-        '</a>' +
+        '</a>' : '') +
         '<button type="button" class="rt-again" data-again="1">다른 고민으로 다시 고르기</button>' +
         '<p class="rt-disc">건강기능식품·화장품은 질병의 진단·치료·예방을 위한 의약품이 아닙니다. 제품 표시사항과 사용법을 확인하고, 질환이 있거나 약을 먹는 중이면 의사와 상담하세요. 토스쇼핑 쉐어링크·쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다.</p>' +
       '</div>';
