@@ -42,6 +42,12 @@
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/F5t21US7', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/juMYk2tYnk', t: '쿠팡' }]
     },
+    body: {
+      name: '메르헨트 딥 모이스춰 바세린 바디로션 1,000ml · 2개',
+      desc: '샤워 후 3분 보습, 바디로션 판매 1위',
+      img: 'img-body-lotion.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3FaDjVey', t: '토스쇼핑' }]
+    },
     garlic: {
       name: '푸드앳홈 다진 마늘 1kg · 2팩',
       desc: '100% 국내산, 다져서 바로 쓰는 마늘',
@@ -75,6 +81,7 @@
     { v: 'morning', label: '붓기·아침', emoji: '🌅' },
     { v: 'eye', label: '눈가 탄력', emoji: '💧' },
     { v: 'tone', label: '칙칙한 피부톤', emoji: '✨' },
+    { v: 'body', label: '몸 건조·각질', emoji: '🧴' },
     { v: 'immune', label: '면역·환절기', emoji: '🛡️' },
     { v: 'joint', label: '관절·무릎', emoji: '🦵' }
   ];
@@ -128,6 +135,22 @@
             : t === 'lunch'
               ? '오후에 사무실이 건조하면 눈가에 한 번 더 얇게 발라요.'
               : '선크림으로 마무리하고, 낮에는 눈가를 문지르지 않아요.'
+        ];
+      }
+    },
+    body: {
+      emoji: '🧴',
+      label: '몸 건조·각질',
+      primary: 'body',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '샤워는 미지근한 물로 10분 안에 끝내고, 때수건은 주 1~2회만 써요.',
+          '물기를 살짝 남긴 3분 안에 바디로션을 팔·다리부터 넉넉히 펴 발라요.',
+          t === 'evening'
+            ? '자기 전 팔꿈치·무릎·발뒤꿈치에 한 겹 더 얇게 덧발라요.'
+            : '낮에 실내가 건조하면 수분 크림을 얇게 한 번 더 발라요.'
         ];
       }
     },
