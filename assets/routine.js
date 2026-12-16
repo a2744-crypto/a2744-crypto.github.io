@@ -72,7 +72,8 @@
       name: '국내산 안동 생강착즙 생강청 620g · 1병',
       desc: '천연 벌꿀 함유, 따뜻한 물에 한 스푼',
       img: 'img-ginger-cheong.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/NjEg312o', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/NjEg312o', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jwNltBqXQa', t: '쿠팡' }]
     }
   };
 
