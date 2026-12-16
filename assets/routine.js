@@ -46,7 +46,8 @@
       name: '메르헨트 딥 모이스춰 바세린 바디로션 1,000ml · 2개',
       desc: '샤워 후 3분 보습, 바디로션 판매 1위',
       img: 'img-body-lotion.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3FaDjVey', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3FaDjVey', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jwaMjlksTs', t: '쿠팡' }]
     },
     garlic: {
       name: '푸드앳홈 다진 마늘 1kg · 2팩',
