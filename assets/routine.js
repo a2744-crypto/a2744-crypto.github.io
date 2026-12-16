@@ -67,6 +67,12 @@
       desc: '숙성 흑마늘 한 포, 자극은 덜하게',
       img: 'img-black-garlic.jpg',
       buys: [{ c: 'coupang', u: 'https://link.coupang.com/a/jqqYrp4DLg', t: '쿠팡' }]
+    },
+    ginger: {
+      name: '국내산 안동 생강착즙 생강청 620g · 1병',
+      desc: '천연 벌꿀 함유, 따뜻한 물에 한 스푼',
+      img: 'img-ginger-cheong.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/NjEg312o', t: '토스쇼핑' }]
     }
   };
 
@@ -84,6 +90,7 @@
     { v: 'tone', label: '칙칙한 피부톤', emoji: '✨' },
     { v: 'body', label: '몸 건조·각질', emoji: '🧴' },
     { v: 'immune', label: '면역·환절기', emoji: '🛡️' },
+    { v: 'winter', label: '겨울 목·감기', emoji: '🫚' },
     { v: 'joint', label: '관절·무릎', emoji: '🦵' }
   ];
 
@@ -186,6 +193,20 @@
           '물은 하루 1.5L, 한 번에 많이 말고 나눠서 마셔요.',
           WHEN[t] + ' 흑마늘진액 1포를 물과 함께 천천히.',
           '10분 환기하고 15분 가볍게 걷기. 잠은 7시간 이상.'
+        ];
+      }
+    },
+    winter: {
+      emoji: '🫚',
+      label: '겨울 목·감기',
+      primary: 'ginger',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '목이 칼칼할 땐 찬 음료 대신 미지근한 물부터 한 잔 마셔요.',
+          WHEN[t] + ' 생강청 한 스푼을 따뜻한 물에 타서 천천히 마셔요.',
+          '자기 전 30분은 방을 따뜻하게, 목도 보온하고 물 한 잔을 옆에 두세요.'
         ];
       }
     },
