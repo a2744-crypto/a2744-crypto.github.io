@@ -81,6 +81,12 @@
       img: 'img-mediheal-mask.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3SQAJgBw', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jxPaYnMj1M', t: '쿠팡' }]
+    },
+    almond: {
+      name: '산과들에 바사삭아몬드 20g · 30봉',
+      desc: '하루 한 봉 든든한 겨울 간식, 평점 4.8',
+      img: 'img-almond.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/TrJlrHvv', t: '토스쇼핑' }]
     }
   };
 
@@ -100,7 +106,8 @@
     { v: 'immune', label: '면역·환절기', emoji: '🛡️' },
     { v: 'winter', label: '겨울 목·감기', emoji: '🫚' },
     { v: 'joint', label: '관절·무릎', emoji: '🦵' },
-    { v: 'mask', label: '얼굴 각질·보습', emoji: '🧖' }
+    { v: 'mask', label: '얼굴 각질·보습', emoji: '🧖' },
+    { v: 'snack', label: '간식·두뇌', emoji: '🥜' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -245,6 +252,20 @@
           (t === 'morning' ? '아침엔 ' : t === 'lunch' ? '점심엔 ' : '저녁엔 ') +
             '세라마이드 마스크 팩을 붙이고 10~15분 두었다가 떼어요.',
           '남은 에센스는 볼에 톡톡 두드려 흡수시키고 수분 크림으로 마무리해요.'
+        ];
+      }
+    },
+    snack: {
+      emoji: '🥜',
+      label: '간식·두뇌',
+      primary: 'almond',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '간식이 당길 때 과자 대신 견과류 한 봉지를 손 닿는 곳에 두세요.',
+          AT[t] + ' 간식은 아몬드 한 봉지(20g)까지만, 물 한 잔과 함께 천천히 씹어 먹어요.',
+          '저녁엔 단 간식 대신 따뜻한 물이나 무가당 차로 입가심해요.'
         ];
       }
     }
