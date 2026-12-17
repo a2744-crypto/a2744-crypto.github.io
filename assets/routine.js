@@ -74,6 +74,12 @@
       img: 'img-ginger-cheong.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/NjEg312o', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jwNltBqXQa', t: '쿠팡' }]
+    },
+    mask: {
+      name: '메디힐 에센셜 마스크 세라마이드 10매 · 2개',
+      desc: '세라마이드 시트 마스크, 시트 마스크·팩 1위',
+      img: 'img-mediheal-mask.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3SQAJgBw', t: '토스쇼핑' }]
     }
   };
 
@@ -92,7 +98,8 @@
     { v: 'body', label: '몸 건조·각질', emoji: '🧴' },
     { v: 'immune', label: '면역·환절기', emoji: '🛡️' },
     { v: 'winter', label: '겨울 목·감기', emoji: '🫚' },
-    { v: 'joint', label: '관절·무릎', emoji: '🦵' }
+    { v: 'joint', label: '관절·무릎', emoji: '🦵' },
+    { v: 'mask', label: '얼굴 각질·보습', emoji: '🧖' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -222,6 +229,21 @@
           '일어나기 전 누운 자세에서 무릎을 천천히 굽혔다 펴기 10회로 시작해요.',
           WHEN[t] + ' 보스웰리아 1정을 물과 함께 챙겨요.',
           '계단·오르막은 한 번에 두 칸씩 오르지 말고, 30분 걷기 뒤엔 무릎을 펴고 허벅지 힘 주기 10초씩 3회.'
+        ];
+      }
+    },
+    mask: {
+      emoji: '🧖',
+      label: '얼굴 각질·보습',
+      primary: 'mask',
+      guide: 'guides/kbeauty-eye-vitamin.html',
+      guideName: '눈가·피부톤 K뷰티 루틴 가이드',
+      steps: function (t) {
+        return [
+          '세안은 미지근한 물로 1분 안에, 볼은 문지르지 말고 눌러서 물기를 빼요.',
+          (t === 'morning' ? '아침엔 ' : t === 'lunch' ? '점심엔 ' : '저녁엔 ') +
+            '세라마이드 마스크 팩을 붙이고 10~15분 두었다가 떼어요.',
+          '남은 에센스는 볼에 톡톡 두드려 흡수시키고 수분 크림으로 마무리해요.'
         ];
       }
     }
