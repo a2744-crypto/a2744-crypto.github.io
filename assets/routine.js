@@ -86,7 +86,8 @@
       name: '산과들에 바사삭아몬드 20g · 30봉',
       desc: '하루 한 봉 든든한 겨울 간식, 평점 4.8',
       img: 'img-almond.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/TrJlrHvv', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/TrJlrHvv', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jyl9bVS2qy', t: '쿠팡' }]
     }
   };
 
