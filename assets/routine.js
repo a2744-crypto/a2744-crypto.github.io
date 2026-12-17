@@ -79,7 +79,8 @@
       name: '메디힐 에센셜 마스크 세라마이드 10매 · 2개',
       desc: '세라마이드 시트 마스크, 시트 마스크·팩 1위',
       img: 'img-mediheal-mask.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3SQAJgBw', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/3SQAJgBw', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jxPaYnMj1M', t: '쿠팡' }]
     }
   };
 
