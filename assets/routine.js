@@ -100,7 +100,8 @@
       name: '맛꾼 구운란 대란 30구 · 1개',
       desc: '구운계란·훈제란 1위, 하루 한 알 든든한 단백질 · 평점 4.7',
       img: 'img-gurun.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/PTV8QzYr', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/PTV8QzYr', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jAcOPa37CK', t: '쿠팡' }]
     }
   };
 
