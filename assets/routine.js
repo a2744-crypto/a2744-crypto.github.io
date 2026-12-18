@@ -88,6 +88,12 @@
       img: 'img-almond.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/TrJlrHvv', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jyl9bVS2qy', t: '쿠팡' }]
+    },
+    hair: {
+      name: '메르헨트 퍼퓸 대용량 샴푸 1L · 2개',
+      desc: '호텔 딥 우드향, 일반샴푸 1위 · 평점 4.6',
+      img: 'img-merhent-shampoo.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/pK7bQF4a', t: '토스쇼핑' }]
     }
   };
 
@@ -108,7 +114,8 @@
     { v: 'winter', label: '겨울 목·감기', emoji: '🫚' },
     { v: 'joint', label: '관절·무릎', emoji: '🦵' },
     { v: 'mask', label: '얼굴 각질·보습', emoji: '🧖' },
-    { v: 'snack', label: '간식·두뇌', emoji: '🥜' }
+    { v: 'snack', label: '간식·두뇌', emoji: '🥜' },
+    { v: 'hair', label: '두피·머리 푸석', emoji: '💆' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -267,6 +274,20 @@
           '간식이 당길 때 과자 대신 견과류 한 봉지를 손 닿는 곳에 두세요.',
           AT[t] + ' 간식은 아몬드 한 봉지(20g)까지만, 물 한 잔과 함께 천천히 씹어 먹어요.',
           '저녁엔 단 간식 대신 따뜻한 물이나 무가당 차로 입가심해요.'
+        ];
+      }
+    },
+    hair: {
+      emoji: '💆',
+      label: '두피 건조·머리 푸석',
+      primary: 'hair',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '샴푸 전 미온수로 30초 이상 충분히 헹궈 각질과 먼지를 먼저 풀어요.',
+          AT[t] + ' 샴푸는 두피에 거품을 내고 손끝으로 1분간 꼼꼼히 마사지해요.',
+          '헹군 뒤 물기를 살짝 짜고, 드라이할 땐 미지근한 바람으로 뿌리부터 말려요.'
         ];
       }
     }
