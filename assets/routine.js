@@ -95,6 +95,12 @@
       img: 'img-merhent-shampoo.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/pK7bQF4a', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jztoKIRZqm', t: '쿠팡' }]
+    },
+    egg: {
+      name: '맛꾼 구운란 대란 30구 · 1개',
+      desc: '구운계란·훈제란 1위, 하루 한 알 든든한 단백질 · 평점 4.7',
+      img: 'img-gurun.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/PTV8QzYr', t: '토스쇼핑' }]
     }
   };
 
@@ -116,6 +122,7 @@
     { v: 'joint', label: '관절·무릎', emoji: '🦵' },
     { v: 'mask', label: '얼굴 각질·보습', emoji: '🧖' },
     { v: 'snack', label: '간식·두뇌', emoji: '🥜' },
+    { v: 'protein', label: '단백질·근력', emoji: '🥚' },
     { v: 'hair', label: '두피·머리 푸석', emoji: '💆' }
   ];
 
@@ -289,6 +296,20 @@
           '샴푸 전 미온수로 30초 이상 충분히 헹궈 각질과 먼지를 먼저 풀어요.',
           AT[t] + ' 샴푸는 두피에 거품을 내고 손끝으로 1분간 꼼꼼히 마사지해요.',
           '헹군 뒤 물기를 살짝 짜고, 드라이할 땐 미지근한 바람으로 뿌리부터 말려요.'
+        ];
+      }
+    },
+    protein: {
+      emoji: '🥚',
+      label: '단백질·근력',
+      primary: 'egg',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '아침에 물 한 잔을 마시고 5분만 몸을 움직여 근육을 깨워요.',
+          AT[t] + ' 삶은 달걀이나 구운 계란 1~2알로 든든한 단백질을 채워요.',
+          '점심·저녁엔 두부·생선·콩 같은 단백질 반찬을 한 가지씩 곁들여요.'
         ];
       }
     }
