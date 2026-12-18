@@ -93,7 +93,8 @@
       name: '메르헨트 퍼퓸 대용량 샴푸 1L · 2개',
       desc: '호텔 딥 우드향, 일반샴푸 1위 · 평점 4.6',
       img: 'img-merhent-shampoo.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/pK7bQF4a', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/pK7bQF4a', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jztoKIRZqm', t: '쿠팡' }]
     }
   };
 
