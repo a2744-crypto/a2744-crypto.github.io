@@ -367,9 +367,30 @@
     <button class="chip" type="button" data-filter="tea" aria-pressed="false">차·생강</button>
     <button class="chip" type="button" data-filter="snack" aria-pressed="false">견과·간식</button>
     <button class="chip" type="button" data-filter="egg" aria-pressed="false">계란·단백질</button>
+    <button class="chip" type="button" data-filter="fruit" aria-pressed="false">과일·비타민</button>
   </div>
 
   <main class="grid" id="grid">
+
+    <!-- 0. GAP 제주 감귤 로얄과 (건강 EP.9) -->
+    <article class="card" data-cat="fruit">
+      <div class="shot pack">
+        <img src="img-tangerine.jpg" alt="GAP 제주 감귤 로얄과 2.5kg 제품 사진" loading="lazy">
+        <span class="ep"><b>EP.9</b> 겨울 면역 제주 감귤 편</span>
+      </div>
+      <div class="body">
+        <p class="shopline">토스쇼핑 <span class="dot"></span> 과일 · 비타민C</p>
+        <h2 class="name">GAP 제주 감귤 로얄과 · 2.5kg 1개</h2>
+        <p class="hook">겨울엔 하루 귤 한 개 면역 비타민C · 귤 1위 · 평점 4.6 · 리뷰 5,497</p>
+        <div class="buys">
+          <a class="buy toss" href="https://toss.shopping/_m/HRCv4XCB" target="_blank" rel="noopener">
+            토스쇼핑 바로구매
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>귤은 하루 2~3개가 적당해요. 속 쓰림이나 혈당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+      </div>
+    </article>
 
     <!-- 0. 앙쥬 마유코팅 핸드크림 (뷰티 EP.6) -->
     <article class="card" data-cat="hand">
@@ -760,7 +781,7 @@
 
 </div>
 
-<script src="assets/routine.js?v=20261219b" defer></script>
+<script src="assets/routine.js?v=20261219c" defer></script>
 <script>
   (function(){
     var chips = document.querySelectorAll('.chip');

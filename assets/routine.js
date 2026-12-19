@@ -109,6 +109,12 @@
       img: 'img-anjou-handcream.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/VBEzSayq', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jA9gbdg0QK', t: '쿠팡' }]
+    },
+    tangerine: {
+      name: 'GAP 제주 감귤 로얄과 2.5kg · 1개',
+      desc: '귤 1위 · 평점 4.6 · 겨울 비타민C, 하루 2~3개',
+      img: 'img-tangerine.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HRCv4XCB', t: '토스쇼핑' }]
     }
   };
 
@@ -132,7 +138,8 @@
     { v: 'snack', label: '간식·두뇌', emoji: '🥜' },
     { v: 'protein', label: '단백질·근력', emoji: '🥚' },
     { v: 'hair', label: '두피·머리 푸석', emoji: '💆' },
-    { v: 'hand', label: '손 각질·건조', emoji: '🤲' }
+    { v: 'hand', label: '손 각질·건조', emoji: '🤲' },
+    { v: 'fruit', label: '겨울 면역·비타민C', emoji: '🍊' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -319,6 +326,20 @@
           '아침에 물 한 잔을 마시고 5분만 몸을 움직여 근육을 깨워요.',
           AT[t] + ' 삶은 달걀이나 구운 계란 1~2알로 든든한 단백질을 채워요.',
           '점심·저녁엔 두부·생선·콩 같은 단백질 반찬을 한 가지씩 곁들여요.'
+        ];
+      }
+    },
+    fruit: {
+      emoji: '🍊',
+      label: '겨울 면역·비타민C',
+      primary: 'tangerine',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '아침에 미지근한 물 한 잔으로 몸을 깨우고, 창문을 10분 열어 환기해요.',
+          AT[t] + ' 귤 2~3개를 천천히 씹어 먹고, 물 한 잔과 함께 비타민C를 채워요.',
+          '손은 비누로 30초 이상 씻고, 잠은 7시간 이상 자요.'
         ];
       }
     },
