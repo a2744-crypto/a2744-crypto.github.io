@@ -362,6 +362,7 @@
     <button class="chip" type="button" data-filter="mask" aria-pressed="false">마스크팩</button>
     <button class="chip" type="button" data-filter="body" aria-pressed="false">바디케어</button>
     <button class="chip" type="button" data-filter="hair" aria-pressed="false">헤어·두피</button>
+    <button class="chip" type="button" data-filter="hand" aria-pressed="false">핸드·손케어</button>
     <button class="chip" type="button" data-filter="juice" aria-pressed="false">주스·건강즙</button>
     <button class="chip" type="button" data-filter="tea" aria-pressed="false">차·생강</button>
     <button class="chip" type="button" data-filter="snack" aria-pressed="false">견과·간식</button>
@@ -369,6 +370,26 @@
   </div>
 
   <main class="grid" id="grid">
+
+    <!-- 0. 앙쥬 마유코팅 핸드크림 (뷰티 EP.6) -->
+    <article class="card" data-cat="hand">
+      <div class="shot pack">
+        <img src="img-anjou-handcream.jpg" alt="앙쥬 마유코팅 핸드크림 100ml 10개 제품 사진" loading="lazy">
+        <span class="ep"><b>뷰티 EP.6</b> 겨울 손 각질 편</span>
+      </div>
+      <div class="body">
+        <p class="shopline">토스쇼핑 <span class="dot"></span> 핸드케어 · 핸드크림</p>
+        <h2 class="name">앙쥬 마유코팅 핸드크림 · 100ml 10개</h2>
+        <p class="hook">겨울 손 각질엔 촉촉 코팅 · 핸드크림 1위 · 평점 4.6 · 리뷰 1,396</p>
+        <div class="buys">
+          <a class="buy toss" href="https://toss.shopping/_m/VBEzSayq" target="_blank" rel="noopener">
+            토스쇼핑 바로구매
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 상처가 있으면 사용을 피하세요.<br>AI 가상 모델로 제작한 영상이며 일반 화장품입니다.</p>
+      </div>
+    </article>
 
     <!-- 0. 메르헨트 퍼퓸 대용량 샴푸 (뷰티 EP.5) -->
     <article class="card" data-cat="hair">
@@ -735,7 +756,7 @@
 
 </div>
 
-<script src="assets/routine.js?v=20261218d" defer></script>
+<script src="assets/routine.js?v=20261219a" defer></script>
 <script>
   (function(){
     var chips = document.querySelectorAll('.chip');

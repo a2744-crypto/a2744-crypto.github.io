@@ -102,6 +102,12 @@
       img: 'img-gurun.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/PTV8QzYr', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jAcOPa37CK', t: '쿠팡' }]
+    },
+    hand: {
+      name: '앙쥬 마유코팅 핸드크림 100ml · 10개',
+      desc: '제주 마유 코팅, 핸드크림 1위 · 평점 4.6',
+      img: 'img-anjou-handcream.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/VBEzSayq', t: '토스쇼핑' }]
     }
   };
 
@@ -124,7 +130,8 @@
     { v: 'mask', label: '얼굴 각질·보습', emoji: '🧖' },
     { v: 'snack', label: '간식·두뇌', emoji: '🥜' },
     { v: 'protein', label: '단백질·근력', emoji: '🥚' },
-    { v: 'hair', label: '두피·머리 푸석', emoji: '💆' }
+    { v: 'hair', label: '두피·머리 푸석', emoji: '💆' },
+    { v: 'hand', label: '손 각질·건조', emoji: '🤲' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -311,6 +318,22 @@
           '아침에 물 한 잔을 마시고 5분만 몸을 움직여 근육을 깨워요.',
           AT[t] + ' 삶은 달걀이나 구운 계란 1~2알로 든든한 단백질을 채워요.',
           '점심·저녁엔 두부·생선·콩 같은 단백질 반찬을 한 가지씩 곁들여요.'
+        ];
+      }
+    },
+    hand: {
+      emoji: '🤲',
+      label: '손 각질·건조',
+      primary: 'hand',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '손 씻고 나면 물기를 가볍게 톡톡 두드려 덜어 내요.',
+          AT[t] + ' 핸드크림을 쌀알 반만큼 덜어 손등·손가락 사이·손톱 주변까지 발라요.',
+          t === 'evening'
+            ? '자기 전 손등에 한 겹 더 얇게 덧발라 아침까지 촉촉하게 유지해요.'
+            : '물 일이 많은 날이나 차가운 바깥에 나가기 전에 한 번 더 덧발라요.'
         ];
       }
     }
