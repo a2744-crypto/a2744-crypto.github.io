@@ -107,7 +107,8 @@
       name: '앙쥬 마유코팅 핸드크림 100ml · 10개',
       desc: '제주 마유 코팅, 핸드크림 1위 · 평점 4.6',
       img: 'img-anjou-handcream.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/VBEzSayq', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/VBEzSayq', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jA9gbdg0QK', t: '쿠팡' }]
     }
   };
 
