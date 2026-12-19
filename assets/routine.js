@@ -114,7 +114,8 @@
       name: 'GAP 제주 감귤 로얄과 2.5kg · 1개',
       desc: '귤 1위 · 평점 4.6 · 겨울 비타민C, 하루 2~3개',
       img: 'img-tangerine.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HRCv4XCB', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HRCv4XCB', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jBBeAZ7fMG', t: '쿠팡' }]
     }
   };
 
