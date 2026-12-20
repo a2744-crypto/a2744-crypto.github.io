@@ -123,6 +123,12 @@
       img: 'img-trouble-patch.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HEY0zTum', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jCRHdXs9ng', t: '쿠팡' }]
+    },
+    goguma: {
+      name: '트루나 군고구마빠 50g · 10팩',
+      desc: '3번 찌고 3번 구운 고구마 100%, 고구마말랭이 1위 · 평점 4.7',
+      img: 'img-goguma.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RV8sC1ep', t: '토스쇼핑' }]
     }
   };
 
@@ -148,7 +154,8 @@
     { v: 'hair', label: '두피·머리 푸석', emoji: '💆' },
     { v: 'hand', label: '손 각질·건조', emoji: '🤲' },
     { v: 'fruit', label: '겨울 면역·비타민C', emoji: '🍊' },
-    { v: 'spot', label: '트러블·뾰루지', emoji: '🩹' }
+    { v: 'spot', label: '트러블·뾰루지', emoji: '🩹' },
+    { v: 'goguma', label: '포만감·식이섬유', emoji: '🍠' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -379,6 +386,20 @@
           '트러블 부위는 손으로 짜지 말고 세안 후 물기를 가볍게 닦아 말려요.',
           AT[t] + ' 얇고 투명한 트러블 패치를 한 장 붙여 외부 자극을 막아 줘요.',
           '패치가 하얗게 부풀면 무리 없이 떼어 내고, 진물이 나면 병원에 문의해요.'
+        ];
+      }
+    },
+    goguma: {
+      emoji: '🍠',
+      label: '포만감·식이섬유',
+      primary: 'goguma',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '출출한 오후엔 따뜻한 물 한 잔을 먼저 마셔 허기를 가라앉혀요.',
+          AT[t] + ' 3번 찌고 3번 구운 군고구마 한 봉지(50g·98kcal)로 식이섬유를 채워요.',
+          '간식은 한 봉지로 양을 정해 두고, 자기 전 2시간 전에는 가볍게 줄여요.'
         ];
       }
     }
