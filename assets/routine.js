@@ -116,6 +116,12 @@
       img: 'img-tangerine.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HRCv4XCB', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jBBeAZ7fMG', t: '쿠팡' }]
+    },
+    patch: {
+      name: 'AC+ 트러블 패치 56매 · 4개',
+      desc: '스팟패치 1위 · 평점 4.7 · 리뷰 1,932, 얇고 투명한 밀착 패치',
+      img: 'img-trouble-patch.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HEY0zTum', t: '토스쇼핑' }]
     }
   };
 
@@ -140,7 +146,8 @@
     { v: 'protein', label: '단백질·근력', emoji: '🥚' },
     { v: 'hair', label: '두피·머리 푸석', emoji: '💆' },
     { v: 'hand', label: '손 각질·건조', emoji: '🤲' },
-    { v: 'fruit', label: '겨울 면역·비타민C', emoji: '🍊' }
+    { v: 'fruit', label: '겨울 면역·비타민C', emoji: '🍊' },
+    { v: 'spot', label: '트러블·뾰루지', emoji: '🩹' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -357,6 +364,20 @@
           t === 'evening'
             ? '자기 전 손등에 한 겹 더 얇게 덧발라 아침까지 촉촉하게 유지해요.'
             : '물 일이 많은 날이나 차가운 바깥에 나가기 전에 한 번 더 덧발라요.'
+        ];
+      }
+    },
+    spot: {
+      emoji: '🩹',
+      label: '트러블·뾰루지',
+      primary: 'patch',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '트러블 부위는 손으로 짜지 말고 세안 후 물기를 가볍게 닦아 말려요.',
+          AT[t] + ' 얇고 투명한 트러블 패치를 한 장 붙여 외부 자극을 막아 줘요.',
+          '패치가 하얗게 부풀면 무리 없이 떼어 내고, 진물이 나면 병원에 문의해요.'
         ];
       }
     }
