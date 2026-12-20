@@ -128,7 +128,8 @@
       name: '트루나 군고구마빠 50g · 10팩',
       desc: '3번 찌고 3번 구운 고구마 100%, 고구마말랭이 1위 · 평점 4.7',
       img: 'img-goguma.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RV8sC1ep', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RV8sC1ep', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jDfES4xX5M', t: '쿠팡' }]
     }
   };
 
