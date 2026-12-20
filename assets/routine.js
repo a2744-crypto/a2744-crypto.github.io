@@ -121,7 +121,8 @@
       name: 'AC+ 트러블 패치 56매 · 4개',
       desc: '스팟패치 1위 · 평점 4.7 · 리뷰 1,932, 얇고 투명한 밀착 패치',
       img: 'img-trouble-patch.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HEY0zTum', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HEY0zTum', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jCRHdXs9ng', t: '쿠팡' }]
     }
   };
 
