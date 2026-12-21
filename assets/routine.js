@@ -135,7 +135,8 @@
       name: '살라메르 살몬톡스 연어 PDRN 재생 크림 50ml · 2개',
       desc: '연어 PDRN·콜라겐 보습 크림, 데이크림 1위 · 평점 4.6',
       img: 'img-salmon-cream.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/LtNepPWd', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/LtNepPWd', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jEtFl1rVV6', t: '쿠팡' }]
     }
   };
 
