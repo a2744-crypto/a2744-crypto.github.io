@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -37,13 +37,13 @@
     --green-soft:#E7F1EA;
     --gold:#C98A2E;
     --toss:#3182F6;
-    --toss-ink:#FFFFFF;
     --coupang:#E52528;
-    --coupang-ink:#FFFFFF;
     --shadow:0 1px 2px rgba(28,43,36,.05), 0 8px 22px rgba(28,43,36,.06);
     --frame:#FFFFFF;
-    --radius:20px;
-    --pad:18px;
+    --num-ink:#FFFFFF;
+    --chip-on:#FFFFFF;
+    --pop-bg:#FFF0DB;
+    --pop-ink:#B4540A;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -51,13 +51,17 @@
       --card:#1B211B;
       --ink:#EFF3EE;
       --ink-2:#A9B4AC;
-      --ink-3:#7C877F;
+      --ink-3:#8A968E;
       --line:#2C3530;
       --green:#6FCFA4;
       --green-soft:#1F3027;
       --gold:#E0A94D;
       --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.35);
       --frame:#F4F1EA;
+      --num-ink:#0E1712;
+      --chip-on:#0E1712;
+      --pop-bg:#3A2A12;
+      --pop-ink:#FFC069;
     }
   }
 
@@ -72,218 +76,386 @@
     padding-bottom:calc(28px + env(safe-area-inset-bottom));
   }
   a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
   .wrap{
     max-width:560px;
     margin:0 auto;
-    padding:0 var(--pad);
+    padding:0 var(--pad,16px);
   }
+  :root{--pad:16px}
 
-  /* ── header ───────────────────────── */
-  header{
-    padding:calc(22px + env(safe-area-inset-top)) 0 14px;
+  /* ── 상단 프로필 ───────────────────── */
+  .hero{
+    padding:calc(20px + env(safe-area-inset-top)) 0 12px;
+    text-align:center;
   }
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:9px;
-  }
-  .brand-mark{
-    width:26px;height:26px;flex:0 0 auto;
-    border-radius:9px;
+  .avatar{
+    width:54px;height:54px;
+    margin:0 auto 8px;
+    border-radius:50%;
     background:var(--green);
     display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(30,107,76,.22);
+    color:var(--num-ink);
   }
-  .brand-mark svg{display:block}
+  .avatar svg{display:block}
   h1{
     font-family:Jua, Pretendard, sans-serif;
-    font-size:25px;
+    font-size:24px;
     letter-spacing:-.4px;
     margin:0;
-    line-height:1.1;
+    line-height:1.15;
   }
   .tagline{
-    margin:9px 0 0;
-    font-size:14px;
+    margin:5px 0 0;
+    font-size:13px;
     color:var(--ink-2);
     letter-spacing:-.1px;
   }
   .chans{
     display:flex;
+    justify-content:center;
     flex-wrap:wrap;
     gap:6px;
-    margin-top:12px;
+    margin-top:11px;
   }
   .yt{
     display:inline-flex;
     align-items:center;
     gap:6px;
     padding:6px 11px 6px 8px;
-    font-size:12.5px;
-    font-weight:600;
+    font-size:12px;
+    font-weight:700;
     color:var(--ink-2);
     background:var(--card);
     border:1px solid var(--line);
     border-radius:999px;
   }
   .yt .tri{
-    width:20px;height:14px;border-radius:4px;
+    width:19px;height:13px;border-radius:4px;
     background:#FF2D2D;
     display:grid;place-items:center;
   }
   .yt .tri svg{display:block}
+  .hint{
+    display:inline-block;
+    margin:12px 0 0;
+    padding:5px 13px;
+    border-radius:999px;
+    background:var(--green-soft);
+    color:var(--green);
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:-.2px;
+  }
+  .quicklinks{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    margin:10px 0 0;
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink-3);
+  }
+  .quicklinks a{
+    padding:2px 2px;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-color:var(--line);
+  }
+  .quicklinks span{opacity:.6}
 
-  /* ── filters ──────────────────────── */
-  .filters{
+  /* ── 고정 검색 + 필터 ───────────────── */
+  .stickybar{
     position:sticky;
     top:0;
-    z-index:10;
-    display:flex;
-    gap:8px;
-    padding:10px 0 12px;
-    margin:0;
-    background:linear-gradient(var(--paper) 72%, rgba(0,0,0,0));
-    overflow-x:auto;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
+    z-index:20;
+    margin:0 calc(var(--pad) * -1);
+    padding:8px var(--pad) 9px;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
   }
-  .filters::-webkit-scrollbar{display:none}
-  .chip{
+  .searchbox{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    height:46px;
+    padding:0 8px 0 12px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .searchbox:focus-within{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px var(--green-soft);
+  }
+  .s-icon{
+    flex:0 0 auto;
+    font-size:15px;
+    line-height:1;
+    opacity:.8;
+  }
+  .searchbox input{
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:var(--ink);
+    font:inherit;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:-.2px;
+    padding:0;
+  }
+  .searchbox input::placeholder{
+    color:var(--ink-3);
+    font-weight:500;
+    opacity:1;
+  }
+  .s-clear{
     flex:0 0 auto;
     appearance:none;
-    font:inherit;
-    font-size:13.5px;
-    font-weight:700;
-    letter-spacing:-.2px;
+    width:26px;height:26px;
+    border:0;
+    border-radius:50%;
+    background:var(--line);
     color:var(--ink-2);
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:999px;
-    padding:9px 15px;
+    font-size:12px;
+    font-weight:800;
+    line-height:1;
     cursor:pointer;
-    transition:background .16s, color .16s, border-color .16s;
+    display:grid;place-items:center;
   }
-  .chip[aria-pressed="true"]{
-    background:var(--green);
-    border-color:var(--green);
-    color:#fff;
+  .s-clear[hidden]{display:none}
+  .aff{
+    margin:6px 2px 0;
+    font-size:10.3px;
+    line-height:1.4;
+    color:var(--ink-3);
+    letter-spacing:-.1px;
   }
-  @media (prefers-color-scheme: dark){
-    .chip[aria-pressed="true"]{color:#0E1712}
-  }
-
-  /* ── grid / cards ─────────────────── */
-  .grid{
+  .tabs{
     display:grid;
-    grid-template-columns:1fr;
-    gap:16px;
-    min-width:0;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:6px;
+    margin-top:8px;
   }
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    overflow:hidden;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-  }
-  .card[hidden]{display:none}
-
-  .shot{
-    position:relative;
-    aspect-ratio:4/3;
-    background:var(--frame);
-    overflow:hidden;
-  }
-  .shot img{
-    width:100%;height:100%;
-    display:block;
-  }
-  .shot.pack img{object-fit:contain;padding:14px}
-  .shot.food img{object-fit:cover}
-  .ep{
-    position:absolute;
-    left:10px;bottom:10px;
+  .tab{
+    appearance:none;
     display:inline-flex;
     align-items:center;
-    gap:5px;
-    padding:5px 10px;
-    font-size:11.5px;
+    justify-content:center;
+    gap:4px;
+    height:36px;
+    padding:0 4px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:var(--card);
+    color:var(--ink-2);
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:-.25px;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .tab .cnt{
+    font-style:normal;
+    font-size:10.5px;
+    font-weight:800;
+    opacity:.65;
+  }
+  .tab[aria-pressed="true"]{
+    background:var(--green);
+    border-color:var(--green);
+    color:var(--chip-on);
+  }
+  .tab[aria-pressed="true"] .cnt{opacity:.9}
+
+  /* ── 결과 수 ────────────────────────── */
+  .listhead{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin:12px 2px 8px;
+    font-size:12px;
+    color:var(--ink-3);
+    letter-spacing:-.1px;
+  }
+  .listhead strong{color:var(--ink-2);font-weight:800}
+  .listhead .order{font-size:11px;font-weight:600}
+
+  /* ── 번호 리스트 ────────────────────── */
+  .list{
+    display:grid;
+    gap:9px;
+  }
+  .item{
+    display:grid;
+    grid-template-columns:76px minmax(0,1fr);
+    gap:12px;
+    align-items:start;
+    padding:12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+  }
+  .item[hidden]{display:none}
+  .thumb{
+    position:relative;
+    width:76px;height:76px;
+    border-radius:15px;
+    background:var(--frame);
+    border:1px solid var(--line);
+  }
+  .thumb img{
+    width:100%;height:100%;
+    display:block;
+    border-radius:14px;
+    object-fit:contain;
+    padding:5px;
+  }
+  .thumb.food img{object-fit:cover;padding:0}
+  .num{
+    position:absolute;
+    top:-6px;left:-6px;
+    min-width:27px;
+    height:23px;
+    padding:0 6px;
+    border-radius:9px;
+    background:var(--green);
+    color:var(--num-ink);
+    border:2px solid var(--card);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:-.2px;
+    line-height:1;
+    display:grid;place-items:center;
+  }
+  .info{min-width:0}
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px;
+    margin-bottom:4px;
+  }
+  .ep{
+    display:inline-block;
+    padding:2px 7px;
+    border-radius:999px;
+    background:var(--green-soft);
+    color:var(--green);
+    font-size:10.5px;
     font-weight:800;
     letter-spacing:-.1px;
-    color:#1C2B24;
-    background:rgba(255,255,255,.93);
+    line-height:1.45;
+  }
+  .pop{
+    display:inline-block;
+    padding:2px 7px;
     border-radius:999px;
-    backdrop-filter:blur(4px);
-  }
-  .ep b{color:#1E6B4C;font-weight:800}
-
-  .body{
-    padding:15px 15px 14px;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    flex:1;
-  }
-  .shopline{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:11.5px;
-    font-weight:700;
-    color:var(--ink-3);
-    letter-spacing:.1px;
-  }
-  .shopline .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
-  .name{
-    font-size:16.5px;
+    background:var(--pop-bg);
+    color:var(--pop-ink);
+    font-size:10.5px;
     font-weight:800;
-    letter-spacing:-.4px;
-    line-height:1.32;
+    letter-spacing:-.1px;
+    line-height:1.45;
+  }
+  .name{
     margin:0;
+    font-size:14.5px;
+    font-weight:800;
+    letter-spacing:-.35px;
+    line-height:1.35;
+    word-break:keep-all;
   }
   .hook{
-    font-size:13.5px;
+    margin:3px 0 8px;
+    font-size:11.8px;
+    line-height:1.45;
     color:var(--ink-2);
-    letter-spacing:-.2px;
-    margin:0 0 4px;
+    letter-spacing:-.15px;
+    word-break:keep-all;
   }
   .buys{
-    margin-top:auto;
     display:flex;
-    flex-direction:column;
-    gap:8px;
+    gap:6px;
   }
-  .buys .buy{margin-top:0}
   .buy{
-    margin-top:auto;
-    display:flex;
+    flex:1;
+    display:inline-flex;
     align-items:center;
     justify-content:center;
-    gap:7px;
-    width:100%;
-    height:52px;
-    border-radius:14px;
-    font-size:15.5px;
+    gap:5px;
+    height:34px;
+    padding:0 8px;
+    border-radius:10px;
+    font-size:12px;
     font-weight:800;
-    letter-spacing:-.3px;
+    letter-spacing:-.25px;
     color:#fff;
+    white-space:nowrap;
     transition:transform .12s ease, filter .16s;
   }
-  .buy:active{transform:scale(.985);filter:brightness(.95)}
-  .buy.toss{background:var(--toss);color:var(--toss-ink)}
-  .buy.coupang{background:var(--coupang);color:var(--coupang-ink)}
+  .buy:active{transform:scale(.98);filter:brightness(.95)}
+  .buy.toss{background:var(--toss);color:#fff}
+  .buy.coupang{background:var(--coupang);color:#fff}
   .buy svg{display:block;opacity:.95}
   .disc{
-    font-size:10.5px;
-    line-height:1.45;
+    margin:7px 0 0;
+    font-size:10.2px;
+    line-height:1.5;
     color:var(--ink-3);
     letter-spacing:-.1px;
-    margin:8px 0 0;
+    word-break:keep-all;
   }
 
-  /* ── footer ───────────────────────── */
+  /* ── 빈 결과 ────────────────────────── */
+  .empty{
+    margin:6px 0 4px;
+    padding:26px 16px;
+    text-align:center;
+    background:var(--card);
+    border:1px dashed var(--line);
+    border-radius:18px;
+  }
+  .empty[hidden]{display:none}
+  .empty .e-emo{font-size:26px;line-height:1;margin:0 0 8px}
+  .empty .e-t{margin:0 0 4px;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .empty .e-d{margin:0 0 12px;font-size:12px;color:var(--ink-2)}
+  .empty button{
+    appearance:none;
+    height:38px;
+    padding:0 18px;
+    border:0;
+    border-radius:11px;
+    background:var(--green);
+    color:var(--chip-on);
+    font-size:12.5px;
+    font-weight:800;
+    cursor:pointer;
+  }
+
+  /* ── 하단 안내 ──────────────────────── */
+  .sec-title{
+    margin:26px 2px 4px;
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:19px;
+    letter-spacing:-.4px;
+    line-height:1.2;
+  }
+  #routine .rt-head,
+  #routine .rt-sub{display:none}
+  #routine .rt{padding-top:16px}
+  #routine,
+  #guides{scroll-margin-top:132px}
+
   footer{
     margin-top:26px;
     padding-top:16px;
@@ -297,34 +469,29 @@
   footer .credit{font-size:10.5px;opacity:.85}
   footer strong{color:var(--ink-2);font-weight:700}
 
-  /* ── wide ─────────────────────────── */
-  @media (min-width:720px){
-    html[data-wide] .wrap{max-width:880px;padding:0 26px}
-    html[data-wide] .grid{grid-template-columns:1fr 1fr;gap:18px}
-    html[data-wide] h1{font-size:29px}
-    html[data-wide] .buy{height:54px}
+  @media (min-width:600px){
+    .hero{padding-top:30px}
+    h1{font-size:27px}
+    .avatar{width:58px;height:58px}
   }
-
-  /* ── 루틴 위젯 (메인 섹션 제목과 겹치지 않게) ── */
-  #routine .rt-head,
-  #routine .rt-sub{display:none}
-  #routine .rt{padding-top:16px}
-  #routine,
-  #guides{scroll-margin-top:66px}
+  @media (max-width:340px){
+    .tab{font-size:11.5px;gap:3px}
+    .item{grid-template-columns:64px minmax(0,1fr);gap:10px}
+    .thumb{width:64px;height:64px}
+  }
 </style>
 </head>
 <body>
+<!-- 다음 신규 상품 번호: 21 -->
 <div class="wrap">
 
-  <header>
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 12a8 8 0 1 1-8-8"/><path d="M12 8v4l3 2"/>
-        </svg>
-      </span>
-      <h1>트렌드픽</h1>
-    </div>
+  <header class="hero">
+    <span class="avatar" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12a8 8 0 1 1-8-8"/><path d="M12 8v4l3 2"/>
+      </svg>
+    </span>
+    <h1>트렌드픽</h1>
     <p class="tagline">쇼츠에서 소개한 건강·뷰티 추천템, 바로 확인하고 구매하세요</p>
     <div class="chans">
       <a class="yt" href="https://www.youtube.com/@yojeumtrendpick" target="_blank" rel="noopener">
@@ -340,499 +507,435 @@
         유튜브 뷰티트렌드픽
       </a>
     </div>
+    <p class="hint">☝️ 상품번호나 이름으로 쉽게 찾아보세요</p>
+    <nav class="quicklinks" aria-label="바로가기">
+      <a href="#routine">⏱️ 1분 루틴 찾기</a><span>·</span><a href="#guides">📖 가이드 4편</a>
+    </nav>
   </header>
 
-  <nav class="tp-shortcut" aria-label="바로가기">
-    <a class="tp-primary" href="#routine">
-      <span class="tp-sc-t">⏱️ 1분 루틴 찾기</span>
-      <span class="tp-sc-d">세 번 누르면 오늘 루틴 완성</span>
-    </a>
-    <a href="#guides">
-      <span class="tp-sc-t">📖 건강·뷰티 가이드</span>
-      <span class="tp-sc-d">오메가3·주스·피부 루틴 4편</span>
-    </a>
-  </nav>
-
-  <div class="filters" role="group" aria-label="상품 분류">
-    <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
-    <button class="chip" type="button" data-filter="omega" aria-pressed="false">오메가3</button>
-    <button class="chip" type="button" data-filter="garlic" aria-pressed="false">마늘·면역</button>
-    <button class="chip" type="button" data-filter="joint" aria-pressed="false">관절·연골</button>
-    <button class="chip" type="button" data-filter="beauty" aria-pressed="false">뷰티</button>
-    <button class="chip" type="button" data-filter="mask" aria-pressed="false">마스크팩</button>
-    <button class="chip" type="button" data-filter="body" aria-pressed="false">바디케어</button>
-    <button class="chip" type="button" data-filter="hair" aria-pressed="false">헤어·두피</button>
-    <button class="chip" type="button" data-filter="hand" aria-pressed="false">핸드·손케어</button>
-    <button class="chip" type="button" data-filter="juice" aria-pressed="false">주스·건강즙</button>
-    <button class="chip" type="button" data-filter="tea" aria-pressed="false">차·생강</button>
-    <button class="chip" type="button" data-filter="snack" aria-pressed="false">견과·간식</button>
-    <button class="chip" type="button" data-filter="egg" aria-pressed="false">계란·단백질</button>
-    <button class="chip" type="button" data-filter="fruit" aria-pressed="false">과일·비타민</button>
-    <button class="chip" type="button" data-filter="spot" aria-pressed="false">트러블·패치</button>
-    <button class="chip" type="button" data-filter="goguma" aria-pressed="false">군고구마·식이섬유</button>
-    <button class="chip" type="button" data-filter="cream" aria-pressed="false">속건조·크림</button>
-    <button class="chip" type="button" data-filter="honey" aria-pressed="false">꿀·벌꿀</button>
+  <div class="stickybar" role="search">
+    <div class="searchbox">
+      <span class="s-icon" aria-hidden="true">🔍</span>
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="상품번호 또는 상품명 검색 (예: 20, 꿀, 오메가3)" aria-label="상품번호 또는 상품명 검색">
+      <button type="button" class="s-clear" id="clear" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <p class="aff">※ 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <div class="tabs" role="group" aria-label="상품 분류">
+      <button class="tab" type="button" data-filter="all" aria-pressed="true">전체 <i class="cnt">20</i></button>
+      <button class="tab" type="button" data-filter="popular" aria-pressed="false">🔥 인기 <i class="cnt">12</i></button>
+      <button class="tab" type="button" data-filter="health" aria-pressed="false">건강 <i class="cnt">12</i></button>
+      <button class="tab" type="button" data-filter="beauty" aria-pressed="false">뷰티 <i class="cnt">8</i></button>
+    </div>
   </div>
 
-  <main class="grid" id="grid">
+  <div class="listhead">
+    <strong id="count" aria-live="polite">총 20개</strong>
+    <span class="order">최신순 · 20 → 1</span>
+  </div>
 
-    <!-- 0. 비엣꿀 베트남 천연벌꿀 야생화꿀 (건강 EP.11) -->
-    <article class="card" data-cat="honey">
-      <div class="shot pack">
-        <img src="img-honey.jpg" alt="비엣꿀 베트남 천연벌꿀 야생화꿀 2kg 1개 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.11</b> 겨울 꿀물 편</span>
+  <main class="list" id="list">
+
+    <!-- 20. 비엣꿀 베트남 천연벌꿀 야생화꿀 · 2kg 1개 (건강 EP.11) -->
+    <article class="item" data-num="20" data-group="health" data-popular="true" data-cat="honey" data-search="20 비엣꿀 베트남 천연벌꿀 야생화꿀 · 2kg 1개 겨울 목 칼칼할 땐 따뜻한 꿀물 한 잔 · 인기 급상승 3위 · 평점 4.6 · 리뷰 223 건강 ep.11 ep.11 겨울 꿀물 편 꿀 · 천연벌꿀 건강 honey 꿀 벌꿀 야생화꿀 비엣꿀 천연벌꿀 꿀물 honey">
+      <div class="thumb pack">
+        <img src="img-honey.jpg" alt="비엣꿀 베트남 천연벌꿀 야생화꿀 2kg 1개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 20">20</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 꿀 · 천연벌꿀</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.11</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">비엣꿀 베트남 천연벌꿀 야생화꿀 · 2kg 1개</h2>
         <p class="hook">겨울 목 칼칼할 땐 따뜻한 꿀물 한 잔 · 인기 급상승 3위 · 평점 4.6 · 리뷰 223</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/RQj3Ki7j" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jEZhy5YG60" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/RQj3Ki7j" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jEZhy5YG60" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>꿀은 당분이 많아 당 관리가 필요하면 양을 조절하세요. 36개월 미만 영아에게는 먹이지 마세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. 살라메르 살몬톡스 연어 PDRN 재생 크림 (뷰티 EP.8) -->
-    <article class="card" data-cat="cream">
-      <div class="shot pack">
-        <img src="img-salmon-cream.jpg" alt="살라메르 살몬톡스 연어 PDRN 재생 크림 50ml 2개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.8</b> 겨울 속건조 편</span>
+    <!-- 19. 살라메르 살몬톡스 연어 PDRN 재생 크림 · 50ml 2개 (뷰티 EP.8) -->
+    <article class="item" data-num="19" data-group="beauty" data-popular="true" data-cat="cream" data-search="19 살라메르 살몬톡스 연어 pdrn 재생 크림 · 50ml 2개 겨울 세안 후 얼굴 당김엔 연어 pdrn·콜라겐 크림 · 데이크림 1위 · 평점 4.6 · 리뷰 1,234 뷰티 ep.8 뷰티 ep.8 겨울 속건조 편 스킨케어 · 수분 크림 뷰티 cream 크림 수분 재생 연어 pdrn 콜라겐 살몬톡스 속건조 스킨케어 cream">
+      <div class="thumb pack">
+        <img src="img-salmon-cream.jpg" alt="살라메르 살몬톡스 연어 PDRN 재생 크림 50ml 2개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 19">19</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 스킨케어 · 수분 크림</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.8</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">살라메르 살몬톡스 연어 PDRN 재생 크림 · 50ml 2개</h2>
         <p class="hook">겨울 세안 후 얼굴 당김엔 연어 PDRN·콜라겐 크림 · 데이크림 1위 · 평점 4.6 · 리뷰 1,234</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/LtNepPWd" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jEtFl1rVV6" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/LtNepPWd" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jEtFl1rVV6" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 패치 테스트를 해 보시고 상처·염증이 있으면 사용을 피하세요.<br>AI 가상 모델과 AI 생성 영상으로 제작한 일반 화장품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. 트루나 군고구마빠 (건강 EP.10) -->
-    <article class="card" data-cat="goguma">
-      <div class="shot pack">
-        <img src="img-goguma.jpg" alt="트루나 군고구마빠 50g 10팩 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.10</b> 겨울 오후 군고구마 편</span>
+    <!-- 18. 트루나 군고구마빠 · 50g 10팩 (건강 EP.10) -->
+    <article class="item" data-num="18" data-group="health" data-popular="true" data-cat="goguma" data-search="18 트루나 군고구마빠 · 50g 10팩 3번 찌고 3번 구운 촉촉 군고구마 · 고구마말랭이 1위 · 평점 4.7 · 리뷰 4,287 건강 ep.10 ep.10 겨울 오후 군고구마 편 간식 · 식이섬유 건강 goguma 고구마 군고구마 말랭이 간식 식이섬유 goguma">
+      <div class="thumb pack">
+        <img src="img-goguma.jpg" alt="트루나 군고구마빠 50g 10팩 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 18">18</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 간식 · 식이섬유</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.10</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">트루나 군고구마빠 · 50g 10팩</h2>
         <p class="hook">3번 찌고 3번 구운 촉촉 군고구마 · 고구마말랭이 1위 · 평점 4.7 · 리뷰 4,287</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/RV8sC1ep" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jDfES4xX5M" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/RV8sC1ep" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jDfES4xX5M" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>고구마는 식이섬유가 많아 많이 먹으면 속이 불편할 수 있어요. 당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. AC+ 트러블 패치 (뷰티 EP.7) -->
-    <article class="card" data-cat="spot">
-      <div class="shot pack">
-        <img src="img-trouble-patch.jpg" alt="AC+ 트러블 패치 56매 4개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.7</b> 아침 뾰루지 편</span>
+    <!-- 17. AC+ 트러블 패치 · 56매 4개 (뷰티 EP.7) -->
+    <article class="item" data-num="17" data-group="beauty" data-popular="true" data-cat="spot" data-search="17 ac+ 트러블 패치 · 56매 4개 아침에 올라온 뾰루지엔 얇고 투명한 한 장 · 스팟패치 1위 · 평점 4.7 · 리뷰 1,932 뷰티 ep.7 뷰티 ep.7 아침 뾰루지 편 트러블 케어 · 스팟패치 뷰티 spot 패치 트러블 뾰루지 스팟 스팟패치 여드름 patch">
+      <div class="thumb pack">
+        <img src="img-trouble-patch.jpg" alt="AC+ 트러블 패치 56매 4개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 17">17</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 트러블 케어 · 스팟패치</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.7</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">AC+ 트러블 패치 · 56매 4개</h2>
         <p class="hook">아침에 올라온 뾰루지엔 얇고 투명한 한 장 · 스팟패치 1위 · 평점 4.7 · 리뷰 1,932</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/HEY0zTum" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jCRHdXs9ng" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/HEY0zTum" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jCRHdXs9ng" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>트러블 부위를 손으로 짜지 말고 깨끗이 씻은 뒤 붙여 주세요. 진물이 나거나 상처가 깊으면 사용을 피하세요.<br>일반 화장품(스팟패치) 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. GAP 제주 감귤 로얄과 (건강 EP.9) -->
-    <article class="card" data-cat="fruit">
-      <div class="shot pack">
-        <img src="img-tangerine.jpg" alt="GAP 제주 감귤 로얄과 2.5kg 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.9</b> 겨울 면역 제주 감귤 편</span>
+    <!-- 16. GAP 제주 감귤 로얄과 · 2.5kg 1개 (건강 EP.9) -->
+    <article class="item" data-num="16" data-group="health" data-popular="true" data-cat="fruit" data-search="16 gap 제주 감귤 로얄과 · 2.5kg 1개 겨울엔 하루 귤 한 개 면역 비타민c · 귤 1위 · 평점 4.6 · 리뷰 5,497 건강 ep.9 ep.9 겨울 면역 제주 감귤 편 과일 · 비타민c 건강 fruit 감귤 귤 제주 과일 비타민 비타민c tangerine">
+      <div class="thumb pack">
+        <img src="img-tangerine.jpg" alt="GAP 제주 감귤 로얄과 2.5kg 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 16">16</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 과일 · 비타민C</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.9</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">GAP 제주 감귤 로얄과 · 2.5kg 1개</h2>
         <p class="hook">겨울엔 하루 귤 한 개 면역 비타민C · 귤 1위 · 평점 4.6 · 리뷰 5,497</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/HRCv4XCB" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jBBeAZ7fMG" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/HRCv4XCB" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jBBeAZ7fMG" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>귤은 하루 2~3개가 적당해요. 속 쓰림이나 혈당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. 앙쥬 마유코팅 핸드크림 (뷰티 EP.6) -->
-    <article class="card" data-cat="hand">
-      <div class="shot pack">
-        <img src="img-anjou-handcream.jpg" alt="앙쥬 마유코팅 핸드크림 100ml 10개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.6</b> 겨울 손 각질 편</span>
+    <!-- 15. 앙쥬 마유코팅 핸드크림 · 100ml 10개 (뷰티 EP.6) -->
+    <article class="item" data-num="15" data-group="beauty" data-popular="true" data-cat="hand" data-search="15 앙쥬 마유코팅 핸드크림 · 100ml 10개 겨울 손 각질엔 촉촉 코팅 · 핸드크림 1위 · 평점 4.6 · 리뷰 1,396 뷰티 ep.6 뷰티 ep.6 겨울 손 각질 편 핸드케어 · 핸드크림 뷰티 hand 핸드크림 핸드 손크림 마유 핸드 hand cream">
+      <div class="thumb pack">
+        <img src="img-anjou-handcream.jpg" alt="앙쥬 마유코팅 핸드크림 100ml 10개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 15">15</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 핸드케어 · 핸드크림</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.6</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">앙쥬 마유코팅 핸드크림 · 100ml 10개</h2>
         <p class="hook">겨울 손 각질엔 촉촉 코팅 · 핸드크림 1위 · 평점 4.6 · 리뷰 1,396</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/VBEzSayq" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jA9gbdg0QK" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/VBEzSayq" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jA9gbdg0QK" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 상처가 있으면 사용을 피하세요.<br>AI 가상 모델로 제작한 영상이며 일반 화장품입니다.</p>
       </div>
     </article>
 
-    <!-- 0. 메르헨트 퍼퓸 대용량 샴푸 (뷰티 EP.5) -->
-    <article class="card" data-cat="hair">
-      <div class="shot pack">
-        <img src="img-merhent-shampoo.jpg" alt="메르헨트 퍼퓸 대용량 샴푸 호텔 딥 우드향 1L 2개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.5</b> 겨울 두피·머리 푸석 편</span>
+    <!-- 14. 메르헨트 퍼퓸 대용량 샴푸 · 호텔 딥 우드향 1L 2개 (뷰티 EP.5) -->
+    <article class="item" data-num="14" data-group="beauty" data-popular="true" data-cat="hair" data-search="14 메르헨트 퍼퓸 대용량 샴푸 · 호텔 딥 우드향 1l 2개 겨울 두피 각질엔 미온수 헹굼 + 꼼꼼 거품 · 일반샴푸 1위 · 평점 4.6 · 리뷰 2,652 뷰티 ep.5 뷰티 ep.5 겨울 두피·머리 푸석 편 헤어케어 · 퍼퓸 샴푸 뷰티 hair 샴푸 헤어 두피 퍼퓸 대용량 shampoo">
+      <div class="thumb pack">
+        <img src="img-merhent-shampoo.jpg" alt="메르헨트 퍼퓸 대용량 샴푸 호텔 딥 우드향 1L 2개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 14">14</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 헤어케어 · 퍼퓸 샴푸</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.5</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">메르헨트 퍼퓸 대용량 샴푸 · 호텔 딥 우드향 1L 2개</h2>
         <p class="hook">겨울 두피 각질엔 미온수 헹굼 + 꼼꼼 거품 · 일반샴푸 1위 · 평점 4.6 · 리뷰 2,652</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/pK7bQF4a" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jztoKIRZqm" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/pK7bQF4a" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jztoKIRZqm" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 두피에 상처가 있으면 사용을 피하세요.</p>
       </div>
     </article>
 
-    <!-- 0. 맛꾼 구운란 대란 30구 (건강 EP.8) -->
-    <article class="card" data-cat="egg">
-      <div class="shot pack">
-        <img src="img-gurun.jpg" alt="맛꾼 구운란 대란 30구 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.8</b> 겨울 아침 단백질 구운란 편</span>
+    <!-- 13. 맛꾼 구운란 · 대란 30구 1개 (건강 EP.8) -->
+    <article class="item" data-num="13" data-group="health" data-popular="true" data-cat="egg" data-search="13 맛꾼 구운란 · 대란 30구 1개 하루 한 알 든든한 겨울 아침 단백질 · 구운계란 1위 · 평점 4.7 · 리뷰 2.3만 건강 ep.8 ep.8 겨울 아침 단백질 구운란 편 계란 · 단백질 건강 egg 계란 구운란 구운계란 달걀 단백질 egg">
+      <div class="thumb pack">
+        <img src="img-gurun.jpg" alt="맛꾼 구운란 대란 30구 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 13">13</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 계란 · 단백질</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.8</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">맛꾼 구운란 · 대란 30구 1개</h2>
         <p class="hook">하루 한 알 든든한 겨울 아침 단백질 · 구운계란 1위 · 평점 4.7 · 리뷰 2.3만</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/PTV8QzYr" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jAcOPa37CK" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/PTV8QzYr" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jAcOPa37CK" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>달걀 알레르기가 있으면 드시지 마세요. 하루 1~2알이 적당해요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. 산과들에 바사삭아몬드 (건강 EP.7) -->
-    <article class="card" data-cat="snack">
-      <div class="shot pack">
-        <img src="img-almond.jpg" alt="산과들에 바사삭아몬드 20g 30봉 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.7</b> 겨울 간식 아몬드 편</span>
+    <!-- 12. 산과들에 바사삭아몬드 · 20g 30봉 (건강 EP.7) -->
+    <article class="item" data-num="12" data-group="health" data-popular="false" data-cat="snack" data-search="12 산과들에 바사삭아몬드 · 20g 30봉 하루 한 봉 든든한 겨울 간식 · 평점 4.8 · 리뷰 273 건강 ep.7 ep.7 겨울 간식 아몬드 편 견과류 · 간식 건강 snack 아몬드 견과류 견과 간식 almond">
+      <div class="thumb pack">
+        <img src="img-almond.jpg" alt="산과들에 바사삭아몬드 20g 30봉 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 12">12</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 견과류 · 간식</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.7</span>
+        </div>
         <h2 class="name">산과들에 바사삭아몬드 · 20g 30봉</h2>
         <p class="hook">하루 한 봉 든든한 겨울 간식 · 평점 4.8 · 리뷰 273</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/TrJlrHvv" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jyl9bVS2qy" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/TrJlrHvv" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jyl9bVS2qy" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>견과류 알레르기가 있는 분은 드시지 마세요. 하루 한 줌(20g)이 적당해요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
     </article>
 
-    <!-- 0. 메디힐 에센셜 마스크 세라마이드 (뷰티 EP.4) -->
-    <article class="card" data-cat="mask">
-      <div class="shot pack">
-        <img src="img-mediheal-mask.jpg" alt="메디힐 에센셜 마스크 세라마이드 10매 2개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.4</b> 겨울 볼 각질 편</span>
+    <!-- 11. 메디힐 에센셜 마스크, 세라마이드 · 10매 2개 (뷰티 EP.4) -->
+    <article class="item" data-num="11" data-group="beauty" data-popular="true" data-cat="mask" data-search="11 메디힐 에센셜 마스크, 세라마이드 · 10매 2개 겨울 볼 각질엔 밤 3분 세라마이드 · 시트 마스크·팩 1위 뷰티 ep.4 뷰티 ep.4 겨울 볼 각질 편 스킨케어 · 보습 뷰티 mask 마스크 마스크팩 세라마이드 시트팩 보습 메디힐 mask">
+      <div class="thumb pack">
+        <img src="img-mediheal-mask.jpg" alt="메디힐 에센셜 마스크 세라마이드 10매 2개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 11">11</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 스킨케어 · 보습</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.4</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">메디힐 에센셜 마스크, 세라마이드 · 10매 2개</h2>
         <p class="hook">겨울 볼 각질엔 밤 3분 세라마이드 · 시트 마스크·팩 1위</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/3SQAJgBw" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jxPaYnMj1M" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/3SQAJgBw" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jxPaYnMj1M" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요.</p>
       </div>
     </article>
 
-    <!-- 0. 국내산 안동 생강착즙 생강청 (건강 EP.6) -->
-    <article class="card" data-cat="tea">
-      <div class="shot pack">
-        <img src="img-ginger-cheong.jpg" alt="국내산 안동 생강착즙 생강청 620g 1병 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.6</b> 겨울 목 지키는 생강청 편</span>
+    <!-- 10. 국내산 안동 생강착즙 생강청 · 천연 벌꿀 함유 620g 1병 (건강 EP.6) -->
+    <article class="item" data-num="10" data-group="health" data-popular="false" data-cat="tea" data-search="10 국내산 안동 생강착즙 생강청 · 천연 벌꿀 함유 620g 1병 겨울 목 칼칼할 때 따뜻한 물에 한 스푼 · 평점 4.6 · 리뷰 1,088 건강 ep.6 ep.6 겨울 목 지키는 생강청 편 건강식품 · 차 건강 tea 생강 생강청 차 벌꿀 안동 ginger">
+      <div class="thumb pack">
+        <img src="img-ginger-cheong.jpg" alt="국내산 안동 생강착즙 생강청 620g 1병 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 10">10</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 건강식품 · 차</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.6</span>
+        </div>
         <h2 class="name">국내산 안동 생강착즙 생강청 · 천연 벌꿀 함유 620g 1병</h2>
         <p class="hook">겨울 목 칼칼할 때 따뜻한 물에 한 스푼 · 평점 4.6 · 리뷰 1,088</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/NjEg312o" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jwNltBqXQa" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/NjEg312o" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jwNltBqXQa" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>생강은 속이 쓰릴 수 있어요. 위가 약하면 식후에 드세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
       </div>
-    </article> 
+    </article>
 
-    <!-- 0. 메르헨트 딥 모이스춰 바세린 바디로션 (뷰티 EP.3) -->
-    <article class="card" data-cat="body">
-      <div class="shot pack">
-        <img src="img-body-lotion.jpg" alt="메르헨트 딥 모이스춰 바세린 바디로션 1,000ml 2개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.3</b> 겨울 팔 각질 편</span>
+    <!-- 9. 메르헨트 딥 모이스춰 바세린 바디로션 · 1,000ml 2개 (뷰티 EP.3) -->
+    <article class="item" data-num="9" data-group="beauty" data-popular="true" data-cat="body" data-search="9 메르헨트 딥 모이스춰 바세린 바디로션 · 1,000ml 2개 겨울 팔 각질엔 샤워 후 3분 보습 · 바디로션 판매 1위 뷰티 ep.3 뷰티 ep.3 겨울 팔 각질 편 바디케어 · 보습 뷰티 body 바디로션 로션 바세린 보습 바디 body lotion">
+      <div class="thumb pack">
+        <img src="img-body-lotion.jpg" alt="메르헨트 딥 모이스춰 바세린 바디로션 1,000ml 2개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 9">9</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 바디케어 · 보습</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.3</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">메르헨트 딥 모이스춰 바세린 바디로션 · 1,000ml 2개</h2>
         <p class="hook">겨울 팔 각질엔 샤워 후 3분 보습 · 바디로션 판매 1위</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/3FaDjVey" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jwaMjlksTs" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/3FaDjVey" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jwaMjlksTs" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요.</p>
       </div>
     </article>
 
-    <!-- 1. 프롬바이오 관절연골엔 보스웰리아 (건강 EP.5) -->
-    <article class="card" data-cat="joint">
-      <div class="shot pack">
-        <img src="img-provia-boswellia.jpg" alt="프롬바이오 관절연골엔 보스웰리아 850mg 30정 2개 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.5</b> 아기 고양이 댄스 편</span>
+    <!-- 8. 프롬바이오 관절연골엔 보스웰리아 · 850mg 30정 2개 (건강 EP.5) -->
+    <article class="item" data-num="8" data-group="health" data-popular="false" data-cat="joint" data-search="8 프롬바이오 관절연골엔 보스웰리아 · 850mg 30정 2개 냥이처럼 신나게 움직이려면 관절부터 · 보스웰리아 4위 건강 ep.5 ep.5 아기 고양이 댄스 편 건강기능식품 · 관절 건강 joint 보스웰리아 관절 연골 건강기능식품 provia joint">
+      <div class="thumb pack">
+        <img src="img-provia-boswellia.jpg" alt="프롬바이오 관절연골엔 보스웰리아 850mg 30정 2개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 8">8</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 건강기능식품 · 관절</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.5</span>
+        </div>
         <h2 class="name">프롬바이오 관절연골엔 보스웰리아 · 850mg 30정 2개</h2>
         <p class="hook">냥이처럼 신나게 움직이려면 관절부터 · 보스웰리아 4위</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/JWtAEn9y" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/juXTLtVAdg" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/JWtAEn9y" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/juXTLtVAdg" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>건강기능식품은 질병의 진단·치료를 위한 의약품이 아닙니다.</p>
       </div>
     </article>
 
-    <!-- 1. 레이데이 마데퓨어 아이크림 (뷰티 EP.2) -->
-    <article class="card" data-cat="beauty">
-      <div class="shot pack">
-        <img src="img-beauty-madecream.jpg" alt="레이데이 마데퓨어 리페어 아이크림 40ml 3개 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.2</b> 남자 모델 아이크림 편</span>
+    <!-- 7. 레이데이 마데퓨어 리페어 아이크림 · 40ml 3개 (뷰티 EP.2) -->
+    <article class="item" data-num="7" data-group="beauty" data-popular="true" data-cat="beauty" data-search="7 레이데이 마데퓨어 리페어 아이크림 · 40ml 3개 눈가 보습·탄력 한 번에, 아이크림 판매 1위 뷰티 ep.2 뷰티 ep.2 남자 모델 아이크림 편 스킨케어 · 아이크림 뷰티 beauty 아이크림 크림 눈가 레이데이 마데퓨어 eye cream">
+      <div class="thumb pack">
+        <img src="img-beauty-madecream.jpg" alt="레이데이 마데퓨어 리페어 아이크림 40ml 3개 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 7">7</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 스킨케어 · 아이크림</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.2</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">레이데이 마데퓨어 리페어 아이크림 · 40ml 3개</h2>
         <p class="hook">눈가 보습·탄력 한 번에, 아이크림 판매 1위</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/F5t21US7" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/juMYk2tYnk" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/F5t21US7" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/juMYk2tYnk" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
     </article>
 
-    <!-- 2. 예진원 ABC주스 -->
-    <article class="card" data-cat="juice">
-      <div class="shot pack">
-        <img src="img-abc-juice.jpg" alt="예진원 ABC주스 80ml 35포 박스와 파우치 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.4</b> 강아지·고양이 ABC주스 편</span>
+    <!-- 6. 예진원 ABC주스 · 80ml 35개 (건강 EP.4) -->
+    <article class="item" data-num="6" data-group="health" data-popular="false" data-cat="juice" data-search="6 예진원 abc주스 · 80ml 35개 사과·비트·당근 그대로, 아침 한 포 건강 습관 건강 ep.4 ep.4 강아지·고양이 abc주스 편 건강즙 · 주스 건강 juice abc주스 주스 건강즙 사과 비트 당근 juice">
+      <div class="thumb pack">
+        <img src="img-abc-juice.jpg" alt="예진원 ABC주스 80ml 35포 박스와 파우치 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 6">6</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 건강즙 · 주스</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.4</span>
+        </div>
         <h2 class="name">예진원 ABC주스 · 80ml 35개</h2>
         <p class="hook">사과·비트·당근 그대로, 아침 한 포 건강 습관</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/zm70rpgk" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/jueICPH8Nw" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/zm70rpgk" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jueICPH8Nw" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
     </article>
 
-    <!-- 3. 레이데이 비타민C 에너지 앰플 -->
-    <article class="card" data-cat="beauty">
-      <div class="shot pack">
-        <img src="img-beauty-vitaminc.jpg" alt="레이데이 비타민C 에너지 앰플 13ml 제품 사진" loading="lazy">
-        <span class="ep"><b>뷰티 EP.1</b> 추천</span>
+    <!-- 5. 레이데이 비타민C 에너지 앰플 · 13ml 5개 (뷰티 EP.1) -->
+    <article class="item" data-num="5" data-group="beauty" data-popular="true" data-cat="beauty" data-search="5 레이데이 비타민c 에너지 앰플 · 13ml 5개 아침 한 방울, 칙칙한 피부 톤 환하게 · 앰플 1위 뷰티 ep.1 뷰티 ep.1 추천 스킨케어 · 앰플 뷰티 beauty 비타민c 비타민 앰플 레이데이 vitamin">
+      <div class="thumb pack">
+        <img src="img-beauty-vitaminc.jpg" alt="레이데이 비타민C 에너지 앰플 13ml 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 5">5</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 · 쿠팡 <span class="dot"></span> 스킨케어 · 앰플</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">뷰티 EP.1</span>
+          <span class="pop">🔥 인기</span>
+        </div>
         <h2 class="name">레이데이 비타민C 에너지 앰플 · 13ml 5개</h2>
         <p class="hook">아침 한 방울, 칙칙한 피부 톤 환하게 · 앰플 1위</p>
         <div class="buys">
-          <a class="buy toss" href="https://toss.shopping/_m/l6aDt1Hl" target="_blank" rel="noopener">
-            토스쇼핑 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="buy coupang" href="https://link.coupang.com/a/juCcVpq7C8" target="_blank" rel="noopener">
-            쿠팡 바로구매
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </a>
+          <a class="buy toss" href="https://toss.shopping/_m/l6aDt1Hl" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/juCcVpq7C8" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
     </article>
 
-    <!-- 4. 리얼닥터 오메가3 -->
-    <article class="card" data-cat="omega">
-      <div class="shot pack">
-        <img src="img-omega-realdoctor.jpg" alt="리얼닥터 프리미엄 오메가3 1100mg 180캡슐 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.1 · EP.3</b> 추천</span>
+    <!-- 4. 리얼닥터 오메가3 1100mg · 180캡슐 (건강 EP.1 · EP.3) -->
+    <article class="item" data-num="4" data-group="health" data-popular="false" data-cat="omega" data-search="4 리얼닥터 오메가3 1100mg · 180캡슐 혈행·중성지질 개선, 하루 1~2캡슐 건강 ep.1 · ep.3 ep.1 · ep.3 추천 건강기능식품 건강 omega 오메가3 오메가 omega3 rtg 리얼닥터 omega">
+      <div class="thumb pack">
+        <img src="img-omega-realdoctor.jpg" alt="리얼닥터 프리미엄 오메가3 1100mg 180캡슐 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 4">4</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 <span class="dot"></span> 건강기능식품</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.1 · EP.3</span>
+        </div>
         <h2 class="name">리얼닥터 오메가3 1100mg · 180캡슐</h2>
         <p class="hook">혈행·중성지질 개선, 하루 1~2캡슐</p>
-        <a class="buy toss" href="https://toss.shopping/_m/9OEdoB7k" target="_blank" rel="noopener">
-          토스쇼핑 바로구매
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
+        <div class="buys single">
+          <a class="buy toss" href="https://toss.shopping/_m/9OEdoB7k" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.</p>
       </div>
     </article>
 
-    <!-- 5. 나우푸드 오메가3 -->
-    <article class="card" data-cat="omega">
-      <div class="shot pack">
-        <img src="img-omega-now.jpg" alt="나우푸드 울트라 오메가3 180 소프트젤 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.1 · EP.3</b> 추천</span>
+    <!-- 3. 나우푸드 오메가3 (건강 EP.1 · EP.3) -->
+    <article class="item" data-num="3" data-group="health" data-popular="false" data-cat="omega" data-search="3 나우푸드 오메가3 epa 500 · dha 250mg, 냄새 잡은 장용 코팅 건강 ep.1 · ep.3 ep.1 · ep.3 추천 해외직구 건강기능식품 건강 omega 오메가3 오메가 omega3 나우푸드 해외직구 omega">
+      <div class="thumb pack">
+        <img src="img-omega-now.jpg" alt="나우푸드 울트라 오메가3 180 소프트젤 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 3">3</span>
       </div>
-      <div class="body">
-        <p class="shopline">쿠팡 <span class="dot"></span> 해외직구 건강기능식품</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.1 · EP.3</span>
+        </div>
         <h2 class="name">나우푸드 오메가3</h2>
         <p class="hook">EPA 500 · DHA 250mg, 냄새 잡은 장용 코팅</p>
-        <a class="buy coupang" href="https://link.coupang.com/a/jpfxnglTJQ" target="_blank" rel="noopener">
-          쿠팡 바로구매
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
+        <div class="buys single">
+          <a class="buy coupang" href="https://link.coupang.com/a/jpfxnglTJQ" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </div>
         <p class="disc">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
       </div>
     </article>
 
-    <!-- 6. 푸드앳홈 다진 마늘 -->
-    <article class="card" data-cat="garlic">
-      <div class="shot food">
-        <img src="img-garlic-minced.jpg" alt="100% 국내산 다진 마늘 1kg 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.2</b> 고양이 마늘 편</span>
+    <!-- 2. 푸드앳홈 다진 마늘 · 1kg 2팩 (건강 EP.2) -->
+    <article class="item" data-num="2" data-group="health" data-popular="false" data-cat="garlic" data-search="2 푸드앳홈 다진 마늘 · 1kg 2팩 100% 국내산, 다져서 바로 쓰는 1kg 건강 ep.2 ep.2 고양이 마늘 편 신선식품 건강 garlic 다진마늘 마늘 면역 식재료 garlic">
+      <div class="thumb food">
+        <img src="img-garlic-minced.jpg" alt="100% 국내산 다진 마늘 1kg 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 2">2</span>
       </div>
-      <div class="body">
-        <p class="shopline">토스쇼핑 <span class="dot"></span> 신선식품</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.2</span>
+        </div>
         <h2 class="name">푸드앳홈 다진 마늘 · 1kg 2팩</h2>
         <p class="hook">100% 국내산, 다져서 바로 쓰는 1kg</p>
-        <a class="buy toss" href="https://toss.shopping/_m/3jGL5o7y" target="_blank" rel="noopener">
-          토스쇼핑 바로구매
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
+        <div class="buys single">
+          <a class="buy toss" href="https://toss.shopping/_m/3jGL5o7y" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </div>
         <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.</p>
       </div>
     </article>
 
-    <!-- 7. 흑마늘진액 -->
-    <article class="card" data-cat="garlic">
-      <div class="shot food">
-        <img src="img-black-garlic.jpg" alt="흑마늘진액 30포 선물 박스와 파우치 제품 사진" loading="lazy">
-        <span class="ep"><b>EP.2</b> 고양이 마늘 편</span>
+    <!-- 1. 흑마늘진액 (건강 EP.2) -->
+    <article class="item" data-num="1" data-group="health" data-popular="false" data-cat="garlic" data-search="1 흑마늘진액 면역력·피로 회복에 좋은 국산 흑마늘 건강 ep.2 ep.2 고양이 마늘 편 건강즙 · 엑기스 건강 garlic 흑마늘 흑마늘진액 마늘 진액 건강즙 엑기스 black garlic">
+      <div class="thumb food">
+        <img src="img-black-garlic.jpg" alt="흑마늘진액 30포 선물 박스와 파우치 제품 사진" loading="lazy" width="76" height="76">
+        <span class="num" aria-label="상품번호 1">1</span>
       </div>
-      <div class="body">
-        <p class="shopline">쿠팡 <span class="dot"></span> 건강즙 · 엑기스</p>
+      <div class="info">
+        <div class="meta">
+          <span class="ep">건강 EP.2</span>
+        </div>
         <h2 class="name">흑마늘진액</h2>
         <p class="hook">면역력·피로 회복에 좋은 국산 흑마늘</p>
-        <a class="buy coupang" href="https://link.coupang.com/a/jqqYrp4DLg" target="_blank" rel="noopener">
-          쿠팡 바로구매
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-        </a>
+        <div class="buys single">
+          <a class="buy coupang" href="https://link.coupang.com/a/jqqYrp4DLg" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </div>
         <p class="disc">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
       </div>
     </article>
 
   </main>
+
+  <div class="empty" id="empty" hidden>
+    <p class="e-emo" aria-hidden="true">🔎</p>
+    <p class="e-t">검색 결과가 없어요</p>
+    <p class="e-d">상품 번호(예: 20)나 이름·키워드로 다시 찾아보세요.</p>
+    <button type="button" id="reset">검색 초기화</button>
+  </div>
 
   <section class="tp-sec" id="routine" aria-labelledby="routine-title">
     <div class="tp-sec-head">
@@ -888,19 +991,81 @@
 <script src="assets/routine.js?v=20261221d" defer></script>
 <script>
   (function(){
-    var chips = document.querySelectorAll('.chip');
-    var cards = document.querySelectorAll('.card');
-    function apply(f){
-      cards.forEach(function(c){
-        c.hidden = !(f === 'all' || c.dataset.cat === f);
+    var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var input = document.getElementById('q');
+    var clearBtn = document.getElementById('clear');
+    var countEl = document.getElementById('count');
+    var emptyEl = document.getElementById('empty');
+    var resetBtn = document.getElementById('reset');
+    var state = { filter: 'all', q: '' };
+    var TOTAL = items.length;
+
+    function norm(s){
+      return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+    function numQuery(raw){
+      var s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!s) return null;
+      s = s.replace(/^#/, '').replace(/번$/, '').replace(/\.+$/, '');
+      if (/^\d+$/.test(s)) return String(parseInt(s, 10));
+      return null;
+    }
+    function apply(){
+      var q = norm(state.q);
+      var nq = numQuery(state.q);
+      var terms = q ? q.split(' ').filter(Boolean) : [];
+      var shown = 0;
+      items.forEach(function(it){
+        var okTab = state.filter === 'all'
+          || (state.filter === 'popular' && it.dataset.popular === 'true')
+          || (state.filter === it.dataset.group);
+        var okQ = true;
+        if (q) {
+          if (nq !== null) {
+            okQ = it.dataset.num === nq;
+          } else {
+            var hay = norm(it.dataset.search);
+            okQ = terms.every(function(t){ return hay.indexOf(t) !== -1; });
+          }
+        }
+        var show = okTab && okQ;
+        it.hidden = !show;
+        if (show) shown++;
       });
-      chips.forEach(function(b){
+      countEl.textContent = q ? ('검색 결과 ' + shown + '개') : ('총 ' + shown + '개');
+      emptyEl.hidden = shown !== 0;
+      clearBtn.hidden = !q;
+    }
+    function setFilter(f){
+      state.filter = f;
+      tabs.forEach(function(b){
         b.setAttribute('aria-pressed', String(b.dataset.filter === f));
       });
+      apply();
     }
-    chips.forEach(function(b){
-      b.addEventListener('click', function(){ apply(b.dataset.filter); });
+    function resetAll(){
+      input.value = '';
+      state.q = '';
+      setFilter('all');
+      input.focus();
+    }
+
+    input.addEventListener('input', function(){
+      state.q = input.value;
+      apply();
     });
+    clearBtn.addEventListener('click', function(){
+      input.value = '';
+      state.q = '';
+      apply();
+      input.focus();
+    });
+    resetBtn.addEventListener('click', resetAll);
+    tabs.forEach(function(b){
+      b.addEventListener('click', function(){ setFilter(b.dataset.filter); });
+    });
+    apply();
   })();
 </script>
 </body>
