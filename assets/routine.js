@@ -142,7 +142,8 @@
       name: '비엣꿀 베트남 천연벌꿀 야생화꿀 2kg · 1개',
       desc: '꿀 100% 야생화꿀, 인기 급상승 3위 · 평점 4.6',
       img: 'img-honey.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RQj3Ki7j', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RQj3Ki7j', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jEZhy5YG60', t: '쿠팡' }]
     }
   };
 
