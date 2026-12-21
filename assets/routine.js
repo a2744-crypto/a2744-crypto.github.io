@@ -137,6 +137,12 @@
       img: 'img-salmon-cream.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/LtNepPWd', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jEtFl1rVV6', t: '쿠팡' }]
+    },
+    honey: {
+      name: '비엣꿀 베트남 천연벌꿀 야생화꿀 2kg · 1개',
+      desc: '꿀 100% 야생화꿀, 인기 급상승 3위 · 평점 4.6',
+      img: 'img-honey.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RQj3Ki7j', t: '토스쇼핑' }]
     }
   };
 
@@ -164,7 +170,8 @@
     { v: 'fruit', label: '겨울 면역·비타민C', emoji: '🍊' },
     { v: 'spot', label: '트러블·뾰루지', emoji: '🩹' },
     { v: 'goguma', label: '포만감·식이섬유', emoji: '🍠' },
-    { v: 'cream', label: '속건조·장벽', emoji: '💦' }
+    { v: 'cream', label: '속건조·장벽', emoji: '💦' },
+    { v: 'honey', label: '목·기침·꿀물', emoji: '🍯' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -425,6 +432,20 @@
           t === 'evening'
             ? '건조한 볼·입가에 한 겹 더 얇게 덧발라 아침까지 보습 장벽을 지켜요.'
             : '낮에 실내가 건조하면 얇게 한 번 더 덧발라 속건조를 막아요.'
+        ];
+      }
+    },
+    honey: {
+      emoji: '🍯',
+      label: '목·기침·꿀물',
+      primary: 'honey',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '목이 칼칼할 땐 미지근한 물 한 잔을 먼저 마셔 목을 적셔요.',
+          AT[t] + ' 미지근한 물에 야생화꿀 한 스푼을 타서 천천히 한 모금씩 마셔요.',
+          '꿀물은 당분이 있으니 하루 한두 잔으로 정하고, 자기 전엔 양치를 꼭 해요.'
         ];
       }
     }
