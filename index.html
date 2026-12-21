@@ -407,6 +407,23 @@
   .buy.toss{background:var(--toss);color:#fff}
   .buy.coupang{background:var(--coupang);color:#fff}
   .buy svg{display:block;opacity:.95}
+  .disc-wrap{margin:7px 0 0}
+  .disc-wrap summary{
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    list-style:none;
+    cursor:pointer;
+    font-size:10.3px;
+    font-weight:700;
+    color:var(--ink-3);
+    letter-spacing:-.1px;
+    line-height:1.4;
+  }
+  .disc-wrap summary::-webkit-details-marker{display:none}
+  .disc-wrap summary::after{content:"▾";font-size:9px;opacity:.8}
+  .disc-wrap[open] summary::after{content:"▴"}
+  .disc-wrap .disc{margin:5px 0 0}
   .disc{
     margin:7px 0 0;
     font-size:10.2px;
@@ -552,7 +569,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/RQj3Ki7j" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jEZhy5YG60" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>꿀은 당분이 많아 당 관리가 필요하면 양을 조절하세요. 36개월 미만 영아에게는 먹이지 마세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>꿀은 당분이 많아 당 관리가 필요하면 양을 조절하세요. 36개월 미만 영아에게는 먹이지 마세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -572,7 +592,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/LtNepPWd" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jEtFl1rVV6" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 패치 테스트를 해 보시고 상처·염증이 있으면 사용을 피하세요.<br>AI 가상 모델과 AI 생성 영상으로 제작한 일반 화장품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 패치 테스트를 해 보시고 상처·염증이 있으면 사용을 피하세요.<br>AI 가상 모델과 AI 생성 영상으로 제작한 일반 화장품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -592,7 +615,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/RV8sC1ep" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jDfES4xX5M" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>고구마는 식이섬유가 많아 많이 먹으면 속이 불편할 수 있어요. 당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>고구마는 식이섬유가 많아 많이 먹으면 속이 불편할 수 있어요. 당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -612,7 +638,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/HEY0zTum" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jCRHdXs9ng" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>트러블 부위를 손으로 짜지 말고 깨끗이 씻은 뒤 붙여 주세요. 진물이 나거나 상처가 깊으면 사용을 피하세요.<br>일반 화장품(스팟패치) 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>트러블 부위를 손으로 짜지 말고 깨끗이 씻은 뒤 붙여 주세요. 진물이 나거나 상처가 깊으면 사용을 피하세요.<br>일반 화장품(스팟패치) 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -632,7 +661,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/HRCv4XCB" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jBBeAZ7fMG" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>귤은 하루 2~3개가 적당해요. 속 쓰림이나 혈당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>귤은 하루 2~3개가 적당해요. 속 쓰림이나 혈당 관리가 필요하면 양을 조절하세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -652,7 +684,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/VBEzSayq" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jA9gbdg0QK" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 상처가 있으면 사용을 피하세요.<br>AI 가상 모델로 제작한 영상이며 일반 화장품입니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 상처가 있으면 사용을 피하세요.<br>AI 가상 모델로 제작한 영상이며 일반 화장품입니다.</p>
+        </details>
       </div>
     </article>
 
@@ -672,7 +707,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/pK7bQF4a" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jztoKIRZqm" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 두피에 상처가 있으면 사용을 피하세요.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요. 두피에 상처가 있으면 사용을 피하세요.</p>
+        </details>
       </div>
     </article>
 
@@ -692,7 +730,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/PTV8QzYr" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jAcOPa37CK" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>달걀 알레르기가 있으면 드시지 마세요. 하루 1~2알이 적당해요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>달걀 알레르기가 있으면 드시지 마세요. 하루 1~2알이 적당해요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -711,7 +752,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/TrJlrHvv" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jyl9bVS2qy" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>견과류 알레르기가 있는 분은 드시지 마세요. 하루 한 줌(20g)이 적당해요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>견과류 알레르기가 있는 분은 드시지 마세요. 하루 한 줌(20g)이 적당해요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -731,7 +775,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/3SQAJgBw" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jxPaYnMj1M" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요.</p>
+        </details>
       </div>
     </article>
 
@@ -750,7 +797,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/NjEg312o" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jwNltBqXQa" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>생강은 속이 쓰릴 수 있어요. 위가 약하면 식후에 드세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>생강은 속이 쓰릴 수 있어요. 위가 약하면 식후에 드세요.<br>일반식품 소개이며 질병의 진단·치료를 대신하지 않습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -770,7 +820,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/3FaDjVey" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jwaMjlksTs" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>화장품은 사용 전 소량으로 테스트해 보세요.</p>
+        </details>
       </div>
     </article>
 
@@ -789,7 +842,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/JWtAEn9y" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/juXTLtVAdg" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>건강기능식품은 질병의 진단·치료를 위한 의약품이 아닙니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>건강기능식품은 질병의 진단·치료를 위한 의약품이 아닙니다.</p>
+        </details>
       </div>
     </article>
 
@@ -809,7 +865,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/F5t21US7" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/juMYk2tYnk" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -828,7 +887,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/zm70rpgk" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/jueICPH8Nw" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -848,7 +910,10 @@
         <div class="buys">
           <a class="buy toss" href="https://toss.shopping/_m/l6aDt1Hl" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a> <a class="buy coupang" href="https://link.coupang.com/a/juCcVpq7C8" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -867,7 +932,10 @@
         <div class="buys single">
           <a class="buy toss" href="https://toss.shopping/_m/9OEdoB7k" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -886,7 +954,10 @@
         <div class="buys single">
           <a class="buy coupang" href="https://link.coupang.com/a/jpfxnglTJQ" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -905,7 +976,10 @@
         <div class="buys single">
           <a class="buy toss" href="https://toss.shopping/_m/3jGL5o7y" target="_blank" rel="noopener">토스쇼핑<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">토스쇼핑 쉐어링크를 통해 수수료를 제공받을 수 있습니다.</p>
+        </details>
       </div>
     </article>
 
@@ -924,7 +998,10 @@
         <div class="buys single">
           <a class="buy coupang" href="https://link.coupang.com/a/jqqYrp4DLg" target="_blank" rel="noopener">쿠팡<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="disc">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+        <details class="disc-wrap">
+          <summary>제휴 고지 · 주의사항</summary>
+          <p class="disc">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+        </details>
       </div>
     </article>
 
