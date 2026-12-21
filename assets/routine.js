@@ -130,6 +130,12 @@
       img: 'img-goguma.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RV8sC1ep', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jDfES4xX5M', t: '쿠팡' }]
+    },
+    cream: {
+      name: '살라메르 살몬톡스 연어 PDRN 재생 크림 50ml · 2개',
+      desc: '연어 PDRN·콜라겐 보습 크림, 데이크림 1위 · 평점 4.6',
+      img: 'img-salmon-cream.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/LtNepPWd', t: '토스쇼핑' }]
     }
   };
 
@@ -156,7 +162,8 @@
     { v: 'hand', label: '손 각질·건조', emoji: '🤲' },
     { v: 'fruit', label: '겨울 면역·비타민C', emoji: '🍊' },
     { v: 'spot', label: '트러블·뾰루지', emoji: '🩹' },
-    { v: 'goguma', label: '포만감·식이섬유', emoji: '🍠' }
+    { v: 'goguma', label: '포만감·식이섬유', emoji: '🍠' },
+    { v: 'cream', label: '속건조·장벽', emoji: '💦' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -401,6 +408,22 @@
           '출출한 오후엔 따뜻한 물 한 잔을 먼저 마셔 허기를 가라앉혀요.',
           AT[t] + ' 3번 찌고 3번 구운 군고구마 한 봉지(50g·98kcal)로 식이섬유를 채워요.',
           '간식은 한 봉지로 양을 정해 두고, 자기 전 2시간 전에는 가볍게 줄여요.'
+        ];
+      }
+    },
+    cream: {
+      emoji: '💦',
+      label: '속건조·장벽',
+      primary: 'cream',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '세안은 미지근한 물로 1분 안에 끝내고, 물기는 살짝 남겨 둬요.',
+          AT[t] + ' 살몬톡스 크림을 쌀알 반만큼 덜어 얼굴 안쪽에서 바깥으로 얇게 펴 발라요.',
+          t === 'evening'
+            ? '건조한 볼·입가에 한 겹 더 얇게 덧발라 아침까지 보습 장벽을 지켜요.'
+            : '낮에 실내가 건조하면 얇게 한 번 더 덧발라 속건조를 막아요.'
         ];
       }
     }
