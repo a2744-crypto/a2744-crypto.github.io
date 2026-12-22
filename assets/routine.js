@@ -144,6 +144,12 @@
       img: 'img-honey.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/RQj3Ki7j', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jEZhy5YG60', t: '쿠팡' }]
+    },
+    hairOil: {
+      name: 'JHP 아르간 헤어 에센스 오일 120ml · 2개',
+      desc: '모로코 아르간 오일, 헤어오일 1위 · 평점 4.6 · 리뷰 1,808',
+      img: 'img-argan-hair-oil.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/XctA416t', t: '토스쇼핑' }]
     }
   };
 
@@ -172,7 +178,8 @@
     { v: 'spot', label: '트러블·뾰루지', emoji: '🩹' },
     { v: 'goguma', label: '포만감·식이섬유', emoji: '🍠' },
     { v: 'cream', label: '속건조·장벽', emoji: '💦' },
-    { v: 'honey', label: '목·기침·꿀물', emoji: '🍯' }
+    { v: 'honey', label: '목·기침·꿀물', emoji: '🍯' },
+    { v: 'hairOil', label: '머리 끝 윤기·정전기', emoji: '✨' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -447,6 +454,22 @@
           '목이 칼칼할 땐 미지근한 물 한 잔을 먼저 마셔 목을 적셔요.',
           AT[t] + ' 미지근한 물에 야생화꿀 한 스푼을 타서 천천히 한 모금씩 마셔요.',
           '꿀물은 당분이 있으니 하루 한두 잔으로 정하고, 자기 전엔 양치를 꼭 해요.'
+        ];
+      }
+    },
+    hairOil: {
+      emoji: '✨',
+      label: '머리 부스스·정전기',
+      primary: 'hairOil',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '샴푸 후 물기를 살짝 짜고, 미지근한 바람으로 뿌리부터 말려요.',
+          AT[t] + ' 아르간 헤어 오일 한두 방울을 손바닥에 덜어 모발 끝에 부드럽게 펴 발라요.',
+          t === 'evening'
+            ? '자기 전 마른 머리 끝에 소량만 더 얹어 윤기와 정전기 방지에 챙겨요.'
+            : '외출 전 머리 끝에 한 방울 더 발라 부스스함을 잡아 줘요.'
         ];
       }
     }
