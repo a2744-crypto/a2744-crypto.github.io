@@ -151,6 +151,12 @@
       img: 'img-argan-hair-oil.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/XctA416t', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jF9L0AN5ga', t: '쿠팡' }]
+    },
+    doraji: {
+      name: '오아시스 국내산 도라지배즙 100ml · 30포',
+      desc: '국내산 배 89%·도라지 10%, 배즙·도라지즙 4위 · 평점 4.8 · 리뷰 80',
+      img: 'img-doraji-baeju.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/X0cDyVHb', t: '토스쇼핑' }]
     }
   };
 
@@ -180,7 +186,8 @@
     { v: 'goguma', label: '포만감·식이섬유', emoji: '🍠' },
     { v: 'cream', label: '속건조·장벽', emoji: '💦' },
     { v: 'honey', label: '목·기침·꿀물', emoji: '🍯' },
-    { v: 'hairOil', label: '머리 끝 윤기·정전기', emoji: '✨' }
+    { v: 'hairOil', label: '머리 끝 윤기·정전기', emoji: '✨' },
+    { v: 'doraji', label: '도라지배즙·목 촉촉', emoji: '🍐' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -471,6 +478,20 @@
           t === 'evening'
             ? '자기 전 마른 머리 끝에 소량만 더 얹어 윤기와 정전기 방지에 챙겨요.'
             : '외출 전 머리 끝에 한 방울 더 발라 부스스함을 잡아 줘요.'
+        ];
+      }
+    },
+    doraji: {
+      emoji: '🍐',
+      label: '겨울 감기 기운·목',
+      primary: 'doraji',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '목이 칼칼하거나 감기 기운이 돌 땐 미지근한 물 한 잔부터 마셔요.',
+          AT[t] + ' 도라지배즙 한 포를 상온 또는 따뜻하게 데워 천천히 마셔요.',
+          '자기 전 방을 촉촉하게, 기침이 이어지면 무리하지 말고 쉬어요. 도라지배즙은 일반식품이에요.'
         ];
       }
     }
