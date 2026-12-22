@@ -149,7 +149,8 @@
       name: 'JHP 아르간 헤어 에센스 오일 120ml · 2개',
       desc: '모로코 아르간 오일, 헤어오일 1위 · 평점 4.6 · 리뷰 1,808',
       img: 'img-argan-hair-oil.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/XctA416t', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/XctA416t', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jF9L0AN5ga', t: '쿠팡' }]
     }
   };
 
