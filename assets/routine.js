@@ -156,7 +156,8 @@
       name: '오아시스 국내산 도라지배즙 100ml · 30포',
       desc: '국내산 배 89%·도라지 10%, 배즙·도라지즙 4위 · 평점 4.8 · 리뷰 80',
       img: 'img-doraji-baeju.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/X0cDyVHb', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/X0cDyVHb', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jGAEn3zgwm', t: '쿠팡' }]
     }
   };
 
