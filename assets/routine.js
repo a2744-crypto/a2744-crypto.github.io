@@ -158,6 +158,12 @@
       img: 'img-doraji-baeju.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/X0cDyVHb', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jGAEn3zgwm', t: '쿠팡' }]
+    },
+    mist: {
+      name: '아스파시아 PDRN 수분재생 미스트 150ml · 2개',
+      desc: '미스트 1위 · 평점 4.4 · 리뷰 2,835 · 미세 안개 수분 미스트',
+      img: 'img-pdrn-mist.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/po1LzdVh', t: '토스쇼핑' }]
     }
   };
 
@@ -188,7 +194,8 @@
     { v: 'cream', label: '속건조·장벽', emoji: '💦' },
     { v: 'honey', label: '목·기침·꿀물', emoji: '🍯' },
     { v: 'hairOil', label: '머리 끝 윤기·정전기', emoji: '✨' },
-    { v: 'doraji', label: '도라지배즙·목 촉촉', emoji: '🍐' }
+    { v: 'doraji', label: '도라지배즙·목 촉촉', emoji: '🍐' },
+    { v: 'mist', label: '실내 건조·미스트', emoji: '💧' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -493,6 +500,20 @@
           '목이 칼칼하거나 감기 기운이 돌 땐 미지근한 물 한 잔부터 마셔요.',
           AT[t] + ' 도라지배즙 한 포를 상온 또는 따뜻하게 데워 천천히 마셔요.',
           '자기 전 방을 촉촉하게, 기침이 이어지면 무리하지 말고 쉬어요. 도라지배즙은 일반식품이에요.'
+        ];
+      }
+    },
+    mist: {
+      emoji: '💧',
+      label: '난방 건조·얼굴 당김',
+      primary: 'mist',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '난방으로 실내가 건조할 땐 물 한 잔을 마시고 가습기나 젖은 수건으로 습도를 챙겨요.',
+          AT[t] + ' 얼굴에서 20~30cm 떨어져 미세 안개 미스트를 가볍게 뿌려요.',
+          '자기 전 스킨케어 뒤 미스트로 마무리하고, 메이크업 위에는 톡톡 두드려 흡수시켜요.'
         ];
       }
     }
