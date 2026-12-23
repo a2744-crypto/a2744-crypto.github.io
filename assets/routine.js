@@ -165,6 +165,12 @@
       img: 'img-pdrn-mist.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/po1LzdVh', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jHLQURJiXR', t: '쿠팡' }]
+    },
+    kongnamul: {
+      name: '제주 맑은콩 무농약 콩나물 300g · 1개',
+      desc: '콩나물 1위 · 평점 4.9 · 리뷰 276,444 · 무농약 아스파라긴',
+      img: 'img-kongnamul.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/vuaBLyX3', t: '토스쇼핑' }]
     }
   };
 
@@ -196,7 +202,8 @@
     { v: 'honey', label: '목·기침·꿀물', emoji: '🍯' },
     { v: 'hairOil', label: '머리 끝 윤기·정전기', emoji: '✨' },
     { v: 'doraji', label: '도라지배즙·목 촉촉', emoji: '🍐' },
-    { v: 'mist', label: '실내 건조·미스트', emoji: '💧' }
+    { v: 'mist', label: '실내 건조·미스트', emoji: '💧' },
+    { v: 'kongnamul', label: '아침 붓기·콩나물', emoji: '🌱' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -515,6 +522,20 @@
           '난방으로 실내가 건조할 땐 물 한 잔을 마시고 가습기나 젖은 수건으로 습도를 챙겨요.',
           AT[t] + ' 얼굴에서 20~30cm 떨어져 미세 안개 미스트를 가볍게 뿌려요.',
           '자기 전 스킨케어 뒤 미스트로 마무리하고, 메이크업 위에는 톡톡 두드려 흡수시켜요.'
+        ];
+      }
+    },
+    kongnamul: {
+      emoji: '🌱',
+      label: '아침 붓기·무거움',
+      primary: 'kongnamul',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '아침에 얼굴이 붓고 몸이 무거우면 미지근한 물 한 잔을 먼저 마셔요.',
+          AT[t] + ' 콩나물을 충분히 익혀 국물이나 나물로 한 그릇 챙겨요. 아스파라긴·칼륨·비타민C가 들어 있어요.',
+          '싱겁게 간하고, 자기 전 물을 많이 마시지 않아 아침 붓기를 줄여요. 콩나물은 일반식품이에요.'
         ];
       }
     }
