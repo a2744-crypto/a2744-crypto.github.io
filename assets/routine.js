@@ -163,7 +163,8 @@
       name: '아스파시아 PDRN 수분재생 미스트 150ml · 2개',
       desc: '미스트 1위 · 평점 4.4 · 리뷰 2,835 · 미세 안개 수분 미스트',
       img: 'img-pdrn-mist.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/po1LzdVh', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/po1LzdVh', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jHLQURJiXR', t: '쿠팡' }]
     }
   };
 
