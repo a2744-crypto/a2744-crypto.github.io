@@ -170,7 +170,8 @@
       name: '제주 맑은콩 무농약 콩나물 300g · 1개',
       desc: '콩나물 1위 · 평점 4.9 · 리뷰 276,444 · 무농약 아스파라긴',
       img: 'img-kongnamul.jpg',
-      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/vuaBLyX3', t: '토스쇼핑' }]
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/vuaBLyX3', t: '토스쇼핑' },
+             { c: 'coupang', u: 'https://link.coupang.com/a/jIeLm3bSDI', t: '쿠팡' }]
     }
   };
 
