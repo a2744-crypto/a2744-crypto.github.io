@@ -178,6 +178,12 @@
       desc: '클렌징 폼 1위 · 평점 4.6 · 리뷰 1,508 · 쫀쫀한 미세 거품 세안',
       img: 'img-cleansing-foam.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/Nz2OXKjg', t: '토스쇼핑' }]
+    },
+    tofu: {
+      name: '좋은콩 두부 300g · 2개',
+      desc: '기타 두부 1위 · 평점 5.0 · 리뷰 183,441 · 부침·찌개 겸용',
+      img: 'img-tofu.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/nTuxvHBv', t: '토스쇼핑' }]
     }
   };
 
@@ -211,7 +217,8 @@
     { v: 'doraji', label: '도라지배즙·목 촉촉', emoji: '🍐' },
     { v: 'mist', label: '실내 건조·미스트', emoji: '💧' },
     { v: 'kongnamul', label: '아침 붓기·콩나물', emoji: '🌱' },
-    { v: 'cleansing', label: '세안 후 당김·거품', emoji: '🧼' }
+    { v: 'cleansing', label: '세안 후 당김·거품', emoji: '🧼' },
+    { v: 'tofu', label: '종아리 쥐·칼슘 두부', emoji: '🥛' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -558,6 +565,20 @@
           '겨울엔 세안 후 얼굴이 뻣뻣하게 당길 수 있어요. 미온수로 얼굴을 부드럽게 적셔요.',
           AT[t] + ' 세안 때 쫀쫀한 미세 거품 클렌징폼을 충분히 거품 내 부드럽게 굴린 뒤 미온수로 헹궈요.',
           '세안 뒤 3분 안에 보습 제품으로 마무리하고, 화장품은 사용 전 패치 테스트를 해 보세요.'
+        ];
+      }
+    },
+    tofu: {
+      emoji: '🌙',
+      label: '밤 종아리 쥐·뭉침',
+      primary: 'tofu',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '밤에 종아리가 쥐 나서 깰 땐 따뜻한 물로 수분을 보충하고 종아리를 부드럽게 주물러 풀어요.',
+          AT[t] + ' 두부 한 모를 부침·찌개로 챙겨요. 칼슘·마그네슘과 식물성 단백질이 들어 있어요.',
+          '두부는 유통기한을 확인하고 개봉 후 냉장 보관해 빠르게 드세요. 일반식품이에요.'
         ];
       }
     }
