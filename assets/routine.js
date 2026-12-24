@@ -172,6 +172,12 @@
       img: 'img-kongnamul.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/vuaBLyX3', t: '토스쇼핑' },
              { c: 'coupang', u: 'https://link.coupang.com/a/jIeLm3bSDI', t: '쿠팡' }]
+    },
+    cleansing: {
+      name: '살림백서 퓨어 마이크로 휩 클렌징폼 230ml · 4개',
+      desc: '클렌징 폼 1위 · 평점 4.6 · 리뷰 1,508 · 쫀쫀한 미세 거품 세안',
+      img: 'img-cleansing-foam.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/Nz2OXKjg', t: '토스쇼핑' }]
     }
   };
 
@@ -204,7 +210,8 @@
     { v: 'hairOil', label: '머리 끝 윤기·정전기', emoji: '✨' },
     { v: 'doraji', label: '도라지배즙·목 촉촉', emoji: '🍐' },
     { v: 'mist', label: '실내 건조·미스트', emoji: '💧' },
-    { v: 'kongnamul', label: '아침 붓기·콩나물', emoji: '🌱' }
+    { v: 'kongnamul', label: '아침 붓기·콩나물', emoji: '🌱' },
+    { v: 'cleansing', label: '세안 후 당김·거품', emoji: '🧼' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -537,6 +544,20 @@
           '아침에 얼굴이 붓고 몸이 무거우면 미지근한 물 한 잔을 먼저 마셔요.',
           AT[t] + ' 콩나물을 충분히 익혀 국물이나 나물로 한 그릇 챙겨요. 아스파라긴·칼륨·비타민C가 들어 있어요.',
           '싱겁게 간하고, 자기 전 물을 많이 마시지 않아 아침 붓기를 줄여요. 콩나물은 일반식품이에요.'
+        ];
+      }
+    },
+    cleansing: {
+      emoji: '🧼',
+      label: '세안 후 당김·뻣뻣',
+      primary: 'cleansing',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '겨울엔 세안 후 얼굴이 뻣뻣하게 당길 수 있어요. 미온수로 얼굴을 부드럽게 적셔요.',
+          AT[t] + ' 세안 때 쫀쫀한 미세 거품 클렌징폼을 충분히 거품 내 부드럽게 굴린 뒤 미온수로 헹궈요.',
+          '세안 뒤 3분 안에 보습 제품으로 마무리하고, 화장품은 사용 전 패치 테스트를 해 보세요.'
         ];
       }
     }
