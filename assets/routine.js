@@ -190,6 +190,12 @@
       desc: '핸드워시 1위 · 평점 4.8 · 리뷰 15,995 · 블랑쉬향 쫀쫀한 거품',
       img: 'img-hand-wash.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HtYd8cz6', t: '토스쇼핑' }]
+    },
+    milk: {
+      name: '한라산의 아침우유 900ml · 1개',
+      desc: '흰우유 1위 · 평점 5.0 · 리뷰 72,919 · 트립토판·칼슘 든든한 한 잔',
+      img: 'img-milk.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/lvW6jqlj', t: '토스쇼핑' }]
     }
   };
 
@@ -225,7 +231,8 @@
     { v: 'kongnamul', label: '아침 붓기·콩나물', emoji: '🌱' },
     { v: 'cleansing', label: '세안 후 당김·거품', emoji: '🧼' },
     { v: 'tofu', label: '종아리 쥐·칼슘 두부', emoji: '🥛' },
-    { v: 'handwash', label: '손 씻고 땅김·블랑쉬향', emoji: '🧴' }
+    { v: 'handwash', label: '손 씻고 땅김·블랑쉬향', emoji: '🧴' },
+    { v: 'milk', label: '잠이 안 올 때·따뜻한 우유', emoji: '🥛' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -600,6 +607,20 @@
           '겨울엔 손 씻을 때마다 손이 뻣뻣하게 땅기고 냄새가 신경 쓰일 수 있어요.',
           AT[t] + ' 쫀쫀한 거품에 블랑쉬 향이 나는 퍼퓸 포밍 핸드워시로 부드럽게 씻어요.',
           '씻은 뒤 물기를 가볍게 닦고 핸드크림으로 마무리하면 더 촉촉해요. 화장품은 사용 전 패치 테스트를 해 보세요.'
+        ];
+      }
+    },
+    milk: {
+      emoji: '🌙',
+      label: '잠이 안 올 때·따뜻한 우유',
+      primary: 'milk',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '밤에 잠이 잘 안 오면 카페인 음료를 피하고, 불을 은은하게 낮춰 몸을 편안하게 만들어요.',
+          AT[t] + ' 따뜻하게 데운 우유 한 잔을 천천히 마셔요. 우유의 트립토판·칼슘과 단백질이 편안한 밤에 도움을 줄 수 있어요.',
+          '자기 전 스마트폰은 잠시 내려놓고, 우유는 일반식품이니 유당불내증·알레르기가 있으면 확인 후 드세요.'
         ];
       }
     }
