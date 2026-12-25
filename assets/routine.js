@@ -184,6 +184,12 @@
       desc: '기타 두부 1위 · 평점 5.0 · 리뷰 183,441 · 부침·찌개 겸용',
       img: 'img-tofu.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/nTuxvHBv', t: '토스쇼핑' }]
+    },
+    handwash: {
+      name: '수뜰리에 클린 퍼퓸 포밍 핸드 워시 510ml · 2개',
+      desc: '핸드워시 1위 · 평점 4.8 · 리뷰 15,995 · 블랑쉬향 쫀쫀한 거품',
+      img: 'img-hand-wash.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/HtYd8cz6', t: '토스쇼핑' }]
     }
   };
 
@@ -218,7 +224,8 @@
     { v: 'mist', label: '실내 건조·미스트', emoji: '💧' },
     { v: 'kongnamul', label: '아침 붓기·콩나물', emoji: '🌱' },
     { v: 'cleansing', label: '세안 후 당김·거품', emoji: '🧼' },
-    { v: 'tofu', label: '종아리 쥐·칼슘 두부', emoji: '🥛' }
+    { v: 'tofu', label: '종아리 쥐·칼슘 두부', emoji: '🥛' },
+    { v: 'handwash', label: '손 씻고 땅김·블랑쉬향', emoji: '🧴' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -579,6 +586,20 @@
           '밤에 종아리가 쥐 나서 깰 땐 따뜻한 물로 수분을 보충하고 종아리를 부드럽게 주물러 풀어요.',
           AT[t] + ' 두부 한 모를 부침·찌개로 챙겨요. 칼슘·마그네슘과 식물성 단백질이 들어 있어요.',
           '두부는 유통기한을 확인하고 개봉 후 냉장 보관해 빠르게 드세요. 일반식품이에요.'
+        ];
+      }
+    },
+    handwash: {
+      emoji: '🧴',
+      label: '손 씻고 땅김·손 냄새',
+      primary: 'handwash',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '겨울엔 손 씻을 때마다 손이 뻣뻣하게 땅기고 냄새가 신경 쓰일 수 있어요.',
+          AT[t] + ' 쫀쫀한 거품에 블랑쉬 향이 나는 퍼퓸 포밍 핸드워시로 부드럽게 씻어요.',
+          '씻은 뒤 물기를 가볍게 닦고 핸드크림으로 마무리하면 더 촉촉해요. 화장품은 사용 전 패치 테스트를 해 보세요.'
         ];
       }
     }
