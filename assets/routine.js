@@ -203,6 +203,13 @@
       img: 'img-lip-tint.jpg',
       buys: [{ c: 'toss', u: 'https://toss.shopping/_m/ZWujDnT7', t: '토스쇼핑' }]
     }
+,
+    laver: {
+      name: '광천김 3대째 달인 재래 도시락김 4g · 40봉',
+      desc: '조미김 1위 · 평점 4.8 · 리뷰 7,632 · 한 봉 20kcal 고소한 도시락김',
+      img: 'img-seaweed.jpg',
+      buys: [{ c: 'toss', u: 'https://toss.shopping/_m/D6h6tTIm', t: '토스쇼핑' }]
+    }
   };
 
   var TIMES = [
@@ -239,7 +246,8 @@
     { v: 'tofu', label: '종아리 쥐·칼슘 두부', emoji: '🥛' },
     { v: 'handwash', label: '손 씻고 땅김·블랑쉬향', emoji: '🧴' },
     { v: 'milk', label: '잠이 안 올 때·따뜻한 우유', emoji: '🥛' },
-    { v: 'lip', label: '입술 각질·건조', emoji: '💋' }
+    { v: 'lip', label: '입술 각질·건조', emoji: '💋' },
+    { v: 'laver', label: '밤 출출할 때·김 한 봉', emoji: '🍙' }
   ];
 
   var WHEN = { morning: '아침 식사 직후', lunch: '점심 식사 직후', evening: '저녁 식사 직후' };
@@ -642,6 +650,21 @@
           '겨울엔 입술 각질이 하얗게 일어나고 트기 쉬워요. 물을 자주 마시고 입술은 핥지 않아요.',
           AT[t] + ' 버터처럼 부드럽게 발리는 워터풀 버터 틴트로 입술 안쪽부터 얇게 발라 촉촉하게 마무리해요.',
           '빛과 고온을 피해 보관하고, 화장품은 사용 전 소량으로 패치 테스트를 해 보세요.'
+        ];
+      }
+    }
+,
+    laver: {
+      emoji: '🍙',
+      label: '밤 출출할 때·김 한 봉',
+      primary: 'laver',
+      guide: '',
+      guideName: '',
+      steps: function (t) {
+        return [
+          '밤에 출출하면 과자 대신 김 한 봉을 먼저 꺼내 보세요. 한 봉(4g)에 20kcal, 나트륨 105mg이에요.',
+          AT[t] + ' 국내산 김에 들기름·참기름을 발라 고소한 재래 도시락김을 밥과 함께 챙겨요. 40봉 낱개 포장이라 도시락 반찬으로도 좋아요.',
+          '나트륨이 들어 있으니 하루 1~2봉 적당히 드시고, 일반식품이니 원재료와 영양정보를 확인하세요.'
         ];
       }
     }
